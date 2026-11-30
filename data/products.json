@@ -20,6 +20,16 @@
     "enabled": true
   },
   {
+    "id": "apaiser-stress",
+    "name": "Apaiser le stress en 5 minutes · 24 cartes SOS + plan anti-stress",
+    "platform": "Gumroad",
+    "description": "24 exercices de 30 secondes à 5 minutes pour souffler, relâcher les tensions et revenir au calme, au bureau comme à la maison : cartes à imprimer, plan anti-stress personnel, suivi sur 4 semaines et 6 fonds d'écran.",
+    "url": "https://fitfrenzy00.gumroad.com/l/apaiser-stress",
+    "image": "assets/images/products/apaiser-stress-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "mots-justes",
     "name": "Les mots justes · 60 cartes pour dire non et poser ses limites",
     "platform": "Gumroad",
