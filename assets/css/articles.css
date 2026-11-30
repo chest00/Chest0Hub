@@ -31,3 +31,13 @@
 /* Encadrés ajoutés le 30/11/2026 */
 .post-reco{margin:2rem 0 1rem;padding:1rem 1.2rem;border-left:4px solid #d4a63a;background:rgba(212,166,58,.08);border-radius:8px}
 .post-disclaimer{margin-top:1.5rem;font-size:.9rem;opacity:.8}
+.post-offer{display:flex;gap:1rem;align-items:flex-start;margin:2rem 0;padding:1.1rem 1.2rem;border:1px solid rgba(212,166,58,.45);background:rgba(212,166,58,.07);border-radius:14px}
+.post-offer img{width:96px;height:auto;border-radius:8px;flex-shrink:0;margin:0}
+.post-offer-text p{margin:.3rem 0}
+.post-offer-label{font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;opacity:.75}
+.post-offer-title{font-weight:700;font-size:1.05rem}
+.post-offer-title a{text-decoration:none}
+.post-offer-btn{display:inline-block;margin-top:.3rem;padding:.55rem 1rem;border-radius:999px;background:#d4a63a;color:#111 !important;font-weight:700;text-decoration:none}
+.post-gift{margin:2rem 0 1rem;padding:1.1rem 1.2rem;border:1px dashed rgba(212,166,58,.6);border-radius:14px;background:rgba(255,255,255,.03)}
+.post-gift-title{font-weight:700;margin:0 0 .3rem}
+@media (max-width:520px){.post-offer{flex-direction:column}.post-offer img{width:84px}}
