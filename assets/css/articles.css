@@ -27,3 +27,7 @@
 .post-card i{font-style:normal;font-weight:700;color:#d4a72c;margin-top:auto;padding-top:.5rem}
 .post-blog{margin-top:2rem;opacity:.8}
 .post-blog a{color:#d4a72c}
+
+/* Encadrés ajoutés le 30/11/2026 */
+.post-reco{margin:2rem 0 1rem;padding:1rem 1.2rem;border-left:4px solid #d4a63a;background:rgba(212,166,58,.08);border-radius:8px}
+.post-disclaimer{margin-top:1.5rem;font-size:.9rem;opacity:.8}
