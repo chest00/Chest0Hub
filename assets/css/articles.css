@@ -43,3 +43,4 @@
 .post-gift-title{font-weight:700;margin:0 0 .3rem}
 @media (max-width:560px){.post-offer{flex-direction:column}.post-offer>a:first-child{flex:none;width:100%;max-width:280px}}
 .post-sources{font-size:.92rem}.post-sources li{margin:.3rem 0}
+.post-quiz{margin:1.2rem 0;padding:.8rem 1rem;border-radius:12px;background:rgba(212,166,58,.1);border:1px solid rgba(212,166,58,.35)}
