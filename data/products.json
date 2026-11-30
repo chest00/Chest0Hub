@@ -30,6 +30,16 @@
     "enabled": true
   },
   {
+    "id": "calm-stress",
+    "name": "Calm Stress in 5 Minutes · 24 SOS cards + anti-stress plan (English)",
+    "platform": "Gumroad",
+    "description": "La version anglaise des cartes « Apaiser le stress » : 24 exercices de 30 secondes à 5 minutes, plan anti-stress personnel, suivi sur 4 semaines et 6 fonds d'écran. À offrir à un proche anglophone.",
+    "url": "https://fitfrenzy00.gumroad.com/l/calm-stress",
+    "image": "assets/images/products/calm-stress-cover.jpg",
+    "featured": false,
+    "enabled": true
+  },
+  {
     "id": "mots-justes",
     "name": "Les mots justes · 60 cartes pour dire non et poser ses limites",
     "platform": "Gumroad",
