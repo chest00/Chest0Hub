@@ -50,6 +50,16 @@
     "enabled": true
   },
   {
+    "id": "charge-mentale",
+    "name": "Charge mentale · le kit pour la partager (inventaire, répartition, planning familial)",
+    "platform": "Gumroad",
+    "description": "Rendre visible tout ce qui fait tourner la maison, puis le répartir pour de bon : inventaire de 41 tâches, scripts pour en parler, tableau de répartition, fiches de passation, planning familial et check-lists. PDF de 13 pages réimprimables.",
+    "url": "https://fitfrenzy00.gumroad.com/l/charge-mentale",
+    "image": "assets/images/products/charge-mentale-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "Pack Vitalité",
     "name": "Pack Vitalité Totale · 7 jours pour retrouver votre énergie",
     "platform": "Gumroad",
