@@ -19,7 +19,8 @@
       "amazonUrl": "https://www.amazon.fr/dp/B0HQNVJ4J2",
       "cover": "assets/images/books/les-limites-du-respect-25ee8e82.jpeg",
       "enabled": true,
-      "audioUrl": "https://fitfrenzy00.gumroad.com/l/httfip"
+      "audioUrl": "https://fitfrenzy00.gumroad.com/l/httfip",
+      "koboUrl": "https://www.kobo.com/fr/fr/audiobook/les-limites-du-respect"
     },
     {
       "id": "decrypter-les-jeux-psychologiques",
