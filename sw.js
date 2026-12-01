@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.3.0` + "-charge-1dec";
+    `${CACHE_PREFIX}v1.3.0` + "-pack-1dec";
 
 
 const APP_SHELL = [

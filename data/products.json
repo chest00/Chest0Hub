@@ -10,6 +10,16 @@
     "enabled": true
   },
   {
+    "id": "pack-audio-tomes-1-2",
+    "name": "Pack livres audio · Intelligence relationnelle, tomes 1 & 2",
+    "platform": "Gumroad",
+    "description": "L'Art de la Répartie et Les Limites du Respect en livre audio : plus de 8 heures d'écoute en MP3, chapitre par chapitre, téléchargeables immédiatement. 12,99 € au lieu de 15,98 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/pack-audio-tomes-1-2",
+    "image": "assets/images/products/pack-audio-tomes-1-2-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "reset-sommeil",
     "name": "Reset Sommeil 21 jours · le programme guidé pour retrouver des nuits plus calmes",
     "platform": "Gumroad",
