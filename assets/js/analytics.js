@@ -1,0 +1,34 @@
+/* Mesure d'audience Chest0 — PostHog (hébergement UE), sans cookie ni stockage local.
+   Aucune donnée personnelle, IP anonymisée, pas d'enregistrement de session. */
+(function () {
+  var h = location.hostname;
+  if (h !== "chest0.fr" && h !== "www.chest0.fr") return; // jamais en local
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+  posthog.init("phc_oryhgAQhwpM4RrefCeGqm59TqXsnQxMEZGw4sD84zYXk", {
+    api_host: "https://eu.i.posthog.com",
+    cookieless_mode: "always",
+    person_profiles: "identified_only",
+    disable_session_recording: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+    autocapture: true
+  });
+  // Clics vers les boutiques (Gumroad, Amazon, Kobo, Spotify…) : un événement clair par clic.
+  document.addEventListener("click", function (ev) {
+    var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+    if (!a) return;
+    var url;
+    try { url = new URL(a.href, location.href); } catch (e) { return; }
+    if (url.hostname === location.hostname) return;
+    var d = url.hostname.replace(/^www\./, "");
+    var boutique = /gumroad\.com$/.test(d) ? "Gumroad" : /amazon\./.test(d) ? "Amazon" :
+      /kobo\.com$/.test(d) ? "Kobo" : /spotify\.com$/.test(d) ? "Spotify" :
+      /workers\.dev$/.test(d) ? "Photo Cleaner" : "Autre";
+    posthog.capture("clic_sortant", {
+      boutique: boutique,
+      destination: url.origin + url.pathname,
+      texte: (a.textContent || "").trim().slice(0, 80),
+      page: location.pathname
+    });
+  }, true);
+})();
