@@ -5,7 +5,7 @@
     {
       "id": "40-elixirs-memoire-focus",
       "title": "40 ÉLIXIRS MÉMOIRE & FOCUS",
-      "description": "Nouveau. 40 recettes d'élixirs aux plantes (romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola…) pour accompagner la concentration, la mémoire de travail et la clarté mentale, avec une routine du réveil au coucher. Ebook EPUB + PDF à 6,99 € ; bientôt sur Amazon et Kobo.",
+      "description": "Nouveau. 40 recettes d'élixirs aux plantes (romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola…) pour accompagner la concentration, la mémoire de travail et la clarté mentale, avec une routine du réveil au coucher. Ebook EPUB + PDF à 6,99 € ; broché 12,99 € sur Amazon.",
       "cover": "assets/images/books/memoire-focus.jpg",
       "enabled": true,
       "extraLinks": [
@@ -17,7 +17,9 @@
           "url": "https://payhip.com/b/pu6Uq",
           "label": "Ebook — Payhip (EPUB + PDF)"
         }
-      ]
+      ],
+      "amazonUrl": "https://www.amazon.fr/dp/B0HTYBB9LG",
+      "amazonLabel": "Ebook et broché sur Amazon"
     },
     {
       "id": "le 1er novembre 2026",
