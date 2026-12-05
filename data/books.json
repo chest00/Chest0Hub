@@ -3,6 +3,19 @@
   "amazonAuthorPage": "https://www.amazon.fr/stores/Chest0-.jmS/author/B0HC45FBZS",
   "items": [
     {
+      "id": "40-elixirs-memoire-focus",
+      "title": "40 ÉLIXIRS MÉMOIRE & FOCUS",
+      "description": "Nouveau. 40 recettes d'élixirs aux plantes (romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola…) pour accompagner la concentration, la mémoire de travail et la clarté mentale, avec une routine du réveil au coucher. Ebook EPUB + PDF à 6,99 € ; bientôt sur Amazon et Kobo.",
+      "cover": "assets/images/books/memoire-focus.jpg",
+      "enabled": true,
+      "extraLinks": [
+        {
+          "url": "https://fitfrenzy00.gumroad.com/l/40-elixirs-memoire-focus",
+          "label": "Ebook — Gumroad (EPUB + PDF)"
+        }
+      ]
+    },
+    {
       "id": "le 1er novembre 2026",
       "title": "L'ART DE LA RÉPARTIE",
       "description": "Tome 1 de la série Intelligence relationnelle. Une méthode pas à pas pour écouter avant de répondre, garder son rythme et trouver des mots justes, clairs et respectueux, même sous pression : 28 situations concrètes, avec exercices et corrigés.",

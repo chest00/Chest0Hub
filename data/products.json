@@ -10,6 +10,16 @@
     "enabled": true
   },
   {
+    "id": "memoire-focus",
+    "name": "40 Élixirs Mémoire & Focus · ebook de 40 recettes aux plantes (EPUB + PDF)",
+    "platform": "Gumroad",
+    "description": "40 élixirs aux plantes pour accompagner la concentration et la mémoire : romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola… Recettes détaillées avec précautions, routine quotidienne. EPUB + PDF (110 pages), 6,99 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/40-elixirs-memoire-focus",
+    "image": "assets/images/products/memoire-focus-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "pack-audio-tomes-1-2",
     "name": "Pack livres audio · Intelligence relationnelle, tomes 1 & 2",
     "platform": "Gumroad",

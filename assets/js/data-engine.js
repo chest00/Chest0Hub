@@ -1147,6 +1147,17 @@ const Chest0Data = {
                     }
 
 
+                    if (Array.isArray(item.extraLinks)) {
+                        item.extraLinks.forEach((x) => {
+                            if (!x || !this.isValidUrl(x.url)) return;
+                            const extra = this.createExternalLink(x.url);
+                            extra.className = "product-button";
+                            extra.textContent = typeof x.label === "string" && x.label.trim() ? x.label.trim() : "Voir";
+                            content.appendChild(extra);
+                        });
+                    }
+
+
                     article.appendChild(
                         content
                     );

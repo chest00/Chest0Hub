@@ -77,6 +77,9 @@ def books_html(data: dict) -> tuple[str, str]:
             links.append((item["audioUrl"], "Livre audio — Gumroad" if item.get("koboUrl") else "Livre audio"))
         if item.get("koboUrl"):
             links.append((item["koboUrl"], "Livre audio — Kobo"))
+        for x in item.get("extraLinks") or []:
+            if x.get("url"):
+                links.append((x["url"], x.get("label") or "Voir"))
         a = "".join(f'<a class="product-button" href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(t)}</a>' for u, t in links)
         img = f'<img class="book-cover" src="../{e(cover)}" alt="Couverture du livre {e(item.get("title"))}" loading="lazy">' if cover else ""
         cards.append(f'\n<article class="book-card{" has-cover" if cover else ""}">{img}<div class="book-content">'
