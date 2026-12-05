@@ -16,6 +16,10 @@
         {
           "url": "https://payhip.com/b/pu6Uq",
           "label": "Ebook — Payhip (EPUB + PDF)"
+        },
+        {
+          "url": "https://www.kobo.com/fr/fr/ebook/40-elixirs-memoire-focus",
+          "label": "Ebook — Kobo"
         }
       ],
       "amazonUrl": "https://www.amazon.fr/dp/B0HTYBB9LG",
