@@ -37,6 +37,7 @@ background:var(--card);border:1px solid var(--line);margin-bottom:12px;transitio
 .btn.main small{color:#2b2414}
 .btn.main .ico{background:rgba(0,0,0,.12)}
 .gift{border-color:rgba(215,181,109,.45)}
+.hint{display:none;color:var(--muted);font-size:.82rem;line-height:1.4;margin:-4px 6px 14px;text-align:center}
 .social{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:22px 0 6px}
 .social a{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:1px solid var(--line)}
 .social img{width:22px;height:22px}
@@ -57,6 +58,7 @@ footer a{color:var(--gold);text-decoration:none}
   <a class="btn main" href="chest0.vcf" data-action="contact">
     <span class="ico">👤</span><span><strong>Enregistrer mon contact</strong><small>Ajoute Chest0 à votre répertoire</small></span>
   </a>
+  <p class="hint" id="hint">Votre navigateur télécharge la fiche : ouvrez-la dans « Téléchargements », puis touchez « Créer un nouveau contact ». Plus simple : ouvrez chest0.fr/carte dans Safari.</p>
 
   <a class="btn gift" href="https://fitfrenzy00.gumroad.com/l/5-elixirs" data-action="guide">
     <span class="ico">🎁</span><span><strong>Guide offert : 5 élixirs</strong><small>Gratuit, pour bien démarrer</small></span>
@@ -91,6 +93,9 @@ footer a{color:var(--gold);text-decoration:none}
 <script>
 (function () {
   var s = new URLSearchParams(location.search).get("s") || "direct"; // nfc, qr, ecran ou direct
+  var ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua);
+  // Sur iPhone, seul Safari ouvre la fiche directement ; Chrome, Firefox, Edge et Brave la téléchargent.
+  if (ios && (/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) || navigator.brave)) document.getElementById("hint").style.display = "block";
   function send(ev, props) { if (window.posthog && posthog.capture) posthog.capture(ev, props); }
   window.addEventListener("load", function () { send("carte_ouverte", { source: s }); });
   document.querySelectorAll("[data-action]").forEach(function (a) {
