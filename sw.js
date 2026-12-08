@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.3.0` + "-kobo-6dec";
+    `${CACHE_PREFIX}v1.3.1` + "-menu-8dec";
 
 
 const APP_SHELL = [

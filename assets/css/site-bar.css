@@ -1,0 +1,10 @@
+/* Barre de navigation commune Chest0 (outils et jeux) — revenir au site en un clic */
+.c0bar{position:sticky;top:0;z-index:9999;display:flex;align-items:center;gap:14px;margin:0;padding:8px 14px;background:#0b0b0c;border-bottom:1px solid rgba(215,181,109,.35);font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-sizing:border-box;width:100%}
+.c0bar *{box-sizing:border-box}
+.c0bar a{color:#f3efe6;text-decoration:none;white-space:nowrap;padding:6px 8px;border-radius:8px;background:none;border:0}
+.c0bar a:hover,.c0bar a:focus-visible{color:#0b0b0c;background:#d7b56d;outline:none}
+.c0bar .c0bar-brand{color:#d7b56d;font-weight:800;font-size:16px;letter-spacing:.3px}
+.c0bar .c0bar-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.c0bar .c0bar-links::-webkit-scrollbar{display:none}
+.c0bar a[aria-current="page"]{color:#d7b56d}
+@media print{.c0bar{display:none}}
