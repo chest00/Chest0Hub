@@ -1791,3 +1791,15 @@ body.menu-open {
         align-items: flex-start;
     }
 }
+
+.serie-prix {
+    margin: 6px 0 4px;
+    color: var(--accent-light);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+.footer-legal {
+    margin: 4px 0;
+    font-size: 0.86rem;
+}

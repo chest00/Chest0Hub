@@ -2,48 +2,48 @@
     {
         "id": "tiktok",
         "name": "TikTok",
-        "username": "fitfrenzy_1",
+        "username": "Chest0",
         "url": "https://www.tiktok.com/@fitfrenzy_1",
-        "description": "Retrouvez mes contenus courts sur TikTok.",
+        "description": "Vidéos courtes bien-être : élixirs, gestes simples et bonnes répliques.",
         "enabled": true
     },
     {
         "id": "youtube",
         "name": "YouTube",
-        "username": "Relaxer & Apaiser L'Esprit",
+        "username": "Chest0",
         "url": "https://www.youtube.com/@relaxerapaiserlesprit7091",
-        "description": "Découvrez ma chaîne YouTube Relaxer & Apaiser L'Esprit.",
+        "description": "Vidéos et compilations Chest0 sur YouTube.",
         "enabled": true
     },
     {
         "id": "instagram",
         "name": "Instagram",
-        "username": "chest0_0",
+        "username": "Chest0",
         "url": "https://www.instagram.com/chest0_0/",
-        "description": "Retrouvez Chest0 sur Instagram.",
+        "description": "Recettes, gestes et phrases du jour sur Instagram.",
         "enabled": true
     },
     {
         "id": "facebook-fitfrenzy",
         "name": "Facebook",
-        "username": "Fit Frenzy",
+        "username": "Chest0",
         "url": "https://www.facebook.com/FitFrenzyBienEtre",
-        "description": "Profil Facebook Fit Frenzy.",
+        "description": "Retrouvez Chest0 sur Facebook.",
         "enabled": true
     },
     {
         "id": "facebook-creations",
         "name": "Facebook",
-        "username": "Created by FitFrenzy",
+        "username": "Chest0",
         "url": "https://www.facebook.com/FitFrenzycreations",
-        "description": "Page Facebook Created by FitFrenzy.",
+        "description": "Page Facebook Chest0 : nouveautés, livres et vidéos.",
         "enabled": true
     },
     {
         "id": "x",
         "name": "X",
-        "username": "chesto232",
-        "url": "https://twitter.com/chesto232/",
+        "username": "Chest0",
+        "url": "https://x.com/chesto232",
         "description": "Retrouvez Chest0 sur X.",
         "enabled": true
     }
