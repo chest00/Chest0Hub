@@ -24,3 +24,5 @@
 :where(.sib-form-message-panel){display:none}
 .c0-news .sib-hide-loader-icon{display:none}
 .c0-news .entry__error:empty{display:none}
+.c0-news .entry__field{background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important}
+.c0-news .entry__field:focus-within{box-shadow:none!important}
