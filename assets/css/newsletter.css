@@ -1,0 +1,26 @@
+/* Bloc newsletter Chest0 (formulaire Brevo, double confirmation) */
+.c0-news{max-width:640px;margin:48px auto;padding:0 16px;font-family:inherit;text-align:left}
+.c0-news .sib-form{padding:0!important;background:transparent!important;text-align:left!important}
+.c0-news #sib-container{max-width:none;padding:28px;border-radius:20px;background:linear-gradient(135deg,#1c1a17,#0f0f11)!important;border:1px solid rgba(215,181,109,.38)!important;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.c0-news .c0-news-kicker{margin:0 0 6px;color:#d7b56d;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.c0-news .c0-news-title{margin:0 0 10px;color:#f4f1ea;font-size:clamp(1.35rem,3.4vw,1.8rem);line-height:1.2;font-weight:800}
+.c0-news .c0-news-text{margin:0 0 18px;color:#cfc8bb;line-height:1.6}
+.c0-news .entry__label{display:block;margin:0 0 8px;color:#f4f1ea;font-weight:700;font-size:.95rem}
+.c0-news .entry__label::after{content:""}
+.c0-news .c0-news-row{display:flex;gap:10px;flex-wrap:wrap}
+.c0-news .entry__field{flex:1 1 240px;margin:0}
+.c0-news input.input{width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0b0b0c;color:#f4f1ea;font-size:1rem}
+.c0-news input.input:focus{outline:2px solid #d7b56d;outline-offset:1px}
+.c0-news .sib-form-block__button{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border:0;border-radius:12px;background:#d7b56d;color:#16130b;font-weight:800;font-size:1rem;cursor:pointer}
+.c0-news .sib-form-block__button:hover{background:#f0d69b}
+.c0-news .c0-news-note{margin:12px 0 0;color:#a4a4af;font-size:.8rem;line-height:1.5}
+.c0-news .c0-news-note a{color:#d7b56d}
+.c0-news .entry__error{margin-top:8px}
+.c0-news .input--hidden{display:none!important}
+.c0-news .sib-form-message-panel{max-width:none;margin:0 0 14px;padding:12px 14px;border-radius:12px;border:1px solid}
+.c0-news #success-message{color:#0b3d22;background:#e7faf0;border-color:#13ce66}
+.c0-news #error-message{color:#661d1d;background:#ffeded;border-color:#ff4949}
+.c0-news .sib-notification__icon{width:20px;height:20px;flex:0 0 auto}
+:where(.sib-form-message-panel){display:none}
+.c0-news .sib-hide-loader-icon{display:none}
+.c0-news .entry__error:empty{display:none}
