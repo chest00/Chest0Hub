@@ -31,4 +31,10 @@
       page: location.pathname
     });
   }, true);
+  // Inscriptions à la newsletter (formulaire Brevo) : un événement par envoi du formulaire.
+  document.addEventListener("submit", function (ev) {
+    var f = ev.target;
+    if (!f || f.id !== "sib-form") return;
+    posthog.capture("inscription_newsletter", { page: location.pathname });
+  }, true);
 })();

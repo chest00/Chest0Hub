@@ -1803,3 +1803,39 @@ body.menu-open {
     margin: 4px 0;
     font-size: 0.86rem;
 }
+
+
+/* Accueil : titre orienté bénéfice, mention sous les boutons, FAQ (audit 9 déc. 2026) */
+.hero-title {
+    max-width: 900px;
+    margin: 0 auto;
+    font-size: clamp(2.1rem, 6vw, 4.2rem);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+}
+
+.hero-note {
+    margin: 16px 0 0;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+}
+
+.faq-item {
+    margin-top: 12px;
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+}
+
+.faq-item summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.faq-item p {
+    margin: 12px 0 0;
+    color: var(--text-secondary);
+    line-height: 1.7;
+}

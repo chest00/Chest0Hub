@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.3.2` + "-phbadge-8dec";
+    `${CACHE_PREFIX}v1.3.2` + "-accueil-9dec";
 
 
 const APP_SHELL = [
