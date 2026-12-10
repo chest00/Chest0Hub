@@ -109,6 +109,7 @@
       `<p>À lire aussi : <a href="${p.read[1]}">${esc(p.read[0])}</a>.</p>${extra}`;
     res.hidden = false;
     res.dataset.profile = p.slug;
+    const hp = document.querySelector('#rp-mail-form input[name="PROFIL_REPARTIE"]'); if (hp) hp.value = p.slug;
     res.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   document.getElementById("quiz-form").addEventListener("submit", e => {
