@@ -138,4 +138,25 @@
     try { await navigator.clipboard.writeText(link()); status.textContent = "Lien copié."; }
     catch { status.textContent = "Copiez ce lien : " + link(); }
   });
+  const RP_FORM = "https://6e7448cc.sibforms.com/serve/MUIFAHnFx44n6JTw3Wnzn_EOCoDf4YKhT1hAncfL9WDWsrXgR6JKQVyKIOjvnfIu7p9AkxGNdP_nkSCopPNXwzpkY2-Bxji2GDWnRPnc9_q4KXUNWfZcF8E5daY14QLCLkPQc_GD_p6yGFhzbO_-1OouXg03fiifmhAfuL3MJemQ2R6LLI-xJHvrKEFeI_tWcQRlxwJ_dN13jvNVSA==";
+  const mailForm = document.getElementById("rp-mail-form");
+  if (mailForm) mailForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const st = document.getElementById("rp-mail-status");
+    const email = document.getElementById("rp-mail-email").value.trim();
+    const profil = document.getElementById("results").dataset.profile || "";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.textContent = "Cette adresse e-mail n'est pas valide. Vérifiez-la et réessayez."; return; }
+    if (!profil) { st.textContent = "Répondez d'abord au quiz pour obtenir votre profil."; return; }
+    const btn = mailForm.querySelector("button"); btn.disabled = true; st.textContent = "Envoi en cours…";
+    const fd = new FormData(mailForm); fd.set("PROFIL_REPARTIE", profil); fd.set("locale", "fr");
+    try {
+      const r = await fetch(RP_FORM + "?isAjax=1", { method: "POST", body: fd });
+      const j = await r.json().catch(() => ({}));
+      if (j && j.success) {
+        st.textContent = "C'est envoyé ! Votre résultat arrive dans votre boîte mail (pensez à regarder dans les promotions ou les indésirables).";
+        mailForm.querySelector("#rp-mail-email").disabled = true;
+        try { window.posthog && window.posthog.capture("quiz_resultat_email", { profil }); } catch (_) {}
+      } else { st.textContent = "L'envoi n'a pas fonctionné. Réessayez dans un instant."; btn.disabled = false; }
+    } catch (err) { st.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; btn.disabled = false; }
+  });
 })();
