@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.3.5` + "-podcast-addict-10dec";
+    `${CACHE_PREFIX}v1.3.5` + "-posthog-13dec";
 
 
 const APP_SHELL = [
