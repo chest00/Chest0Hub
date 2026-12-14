@@ -3,6 +3,29 @@
   "amazonAuthorPage": "https://www.amazon.fr/stores/Chest0-.jmS/author/B0HC45FBZS",
   "items": [
     {
+      "id": "elixirs-nuits-profondes",
+      "title": "LES ÉLIXIRS NUITS PROFONDES",
+      "description": "Nouveau. 40 élixirs du soir aux plantes, fleurs, racines et épices (camomille, mélisse, lavande, valériane…) pour s'endormir sereinement et se réveiller avec clarté, avec une routine du soir pas à pas et les précautions de chaque recette. Ebook EPUB + PDF à 6,99 €.",
+      "cover": "assets/images/books/nuits-profondes.jpg",
+      "enabled": true,
+      "extraLinks": [
+        {
+          "url": "https://fitfrenzy00.gumroad.com/l/elixirs-nuits-profondes",
+          "label": "Ebook — Gumroad (EPUB + PDF)"
+        },
+        {
+          "url": "https://payhip.com/b/dLknM",
+          "label": "Ebook — Payhip (EPUB + PDF)"
+        },
+        {
+          "url": "https://www.kobo.com/fr/fr/ebook/les-elixirs-nuits-profondes",
+          "label": "Ebook — Kobo"
+        }
+      ],
+      "amazonUrl": "https://www.amazon.fr/dp/B0HTTC1F1F",
+      "amazonLabel": "Ebook et broché sur Amazon"
+    },
+    {
       "id": "40-elixirs-memoire-focus",
       "title": "40 ÉLIXIRS MÉMOIRE & FOCUS",
       "description": "Nouveau. 40 recettes d'élixirs aux plantes (romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola…) pour accompagner la concentration, la mémoire de travail et la clarté mentale, avec une routine du réveil au coucher. Ebook EPUB + PDF à 6,99 € ; broché 12,99 € sur Amazon.",

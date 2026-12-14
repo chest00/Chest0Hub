@@ -1,5 +1,15 @@
 [
   {
+    "id": "nuits-profondes",
+    "name": "Les Élixirs Nuits Profondes · ebook de 40 élixirs du soir (EPUB + PDF)",
+    "platform": "Gumroad",
+    "description": "40 élixirs du soir aux plantes (camomille, mélisse, lavande, valériane…) pour s'endormir sereinement : objectif, ingrédients, préparation, utilisation et précautions pour chaque recette, plus une routine du soir. EPUB + PDF (68 pages), 6,99 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/elixirs-nuits-profondes",
+    "image": "assets/images/products/nuits-profondes-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "planner-2027",
     "name": "Planner Équilibre 2027",
     "platform": "Gumroad",
