@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Château de Versailles : comparateur de pass et billets</title>
+<meta name="description" content="Comparez les coûts des billets et des formules de Château de Versailles selon vos visites et votre groupe. Calculateur gratuit Chest0.">
+<link rel="canonical" href="https://chest0.fr/outils/pass-annuel/chateau-de-versailles/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Chest0">
+<meta property="og:title" content="Château de Versailles : comparateur de pass et billets">
+<meta property="og:description" content="Comparez les coûts des billets et des formules de Château de Versailles selon vos visites et votre groupe. Calculateur gratuit Chest0.">
+<meta property="og:url" content="https://chest0.fr/outils/pass-annuel/chateau-de-versailles/">
+<meta property="og:image" content="https://chest0.fr/outils/pass-annuel/chateau-de-versailles/apercu.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un outil d'argent clair et franc, comme le service conso d'un bon journal
+   IDEA: un billet d'entrée détachable — le verdict s'imprime sur le talon
+   PICTURE: le billet-verdict en grand, à côté des réglages, qui change en direct
+   COLOUR: noir Chest0, or #d4a72c pour le verdict, blanc ; nuit = même billet sur noir
+   TYPE/LAYOUT: Manrope ; onglets lieux, réglages à gauche, billet à droite, tableau, transports, FAQ */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#0e0e0e);--ink:light-dark(#141414,#f2efe6);--mute:light-dark(#5d5a52,#a9a497);--card:light-dark(#fff,#1a1a1a);--line:light-dark(#e3dfd3,#2e2c27);--gold:#d4a72c;--goldink:#141414}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{background:#111;color:#f2efe6;padding-bottom:0}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:800}
+.lead{color:#cfc9b8;max-width:62ch;margin:0 0 22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs a{flex:none;padding:12px 16px;min-height:44px;border-radius:10px 10px 0 0;color:#cfc9b8;text-decoration:none;font-weight:600;background:#1e1e1e}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:start}
+fieldset{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0 0 14px;background:var(--card)}
+legend{font-weight:800;padding:0 6px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:center;padding:6px 0}
+.row.wide{grid-template-columns:minmax(0,1fr)}
+label{font-weight:600}
+.hint{display:block;font-weight:400;color:var(--mute);font-size:13px}
+input[type=number],select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-align:right}
+select{text-align:left}
+input:focus-visible,select:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px}
+.chk input{width:22px;height:22px;accent-color:var(--gold);flex:none}
+.sites{display:grid;gap:2px}
+.site{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:10px;align-items:center}
+.site input[type=number]{min-height:40px}
+.ticket{position:sticky;top:16px;background:var(--gold);color:var(--goldink);border-radius:18px;padding:26px 26px 22px;box-shadow:0 14px 30px -14px rgba(0,0,0,.45)}
+.ticket::before,.ticket::after{content:"";position:absolute;left:-14px;top:62%;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.ticket::after{left:auto;right:-14px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.grid .ticket{order:-1;position:relative;top:0}}
+.stub{border-top:2px dashed rgba(20,20,20,.45);margin-top:18px;padding-top:16px}
+.small{font-size:13px;font-weight:600;opacity:.8;margin:0}
+.verdict{font-size:clamp(28px,4vw,40px);line-height:1.08;font-weight:800;margin:6px 0 10px;text-wrap:balance}
+.big{font-size:clamp(34px,5vw,52px);font-weight:800;line-height:1;white-space:nowrap}
+.bars{display:grid;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 5.5em;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.bar i{display:block;height:14px;border-radius:7px;background:rgba(20,20,20,.25)}
+.bar.best i{background:#141414}
+.bar b{text-align:right;white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.buy,.share{display:inline-flex;align-items:center;background:#141414;color:#f2efe6;padding:12px 18px;min-height:44px;border-radius:10px;font:inherit;font-weight:800;text-decoration:none;border:0;cursor:pointer}
+.share{background:transparent;color:#141414;border:2px solid #141414}
+.buy.quiet{order:2;background:transparent;color:#141414;padding:12px 4px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.affnote{font-size:12.5px;font-weight:600;line-height:1.4;margin:8px 0 0;opacity:.85}
+.copied{font-size:13px;font-weight:700;margin:8px 0 0;min-height:1.2em}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.best td{font-weight:800}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:820px){.tgrid{grid-template-columns:minmax(0,1fr)}}
+.result{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.result p{margin:6px 0}
+.result strong{font-size:22px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:700;cursor:pointer;min-height:32px}
+.note{color:var(--mute);font-size:13px}
+footer{color:var(--mute);font-size:13px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr) 110px}}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .35s ease}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="/assets/js/analytics.js" defer></script>
+<link rel="stylesheet" href="/assets/css/site-bar.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Comment comparer les billets de Château de Versailles ?", "acceptedAnswer": {"@type": "Answer", "text": "Saisissez les tarifs correspondant à votre groupe et le nombre de visites envisagées."}}, {"@type": "Question", "name": "Les prix sont-ils garantis ?", "acceptedAnswer": {"@type": "Answer", "text": "Tarifs non confirmés : saisissez les montants officiels correspondant à votre visite. SOLO 65 €, DUO 98 € (titulaire et invité). Comptez uniquement les visiteurs payants ; vérifiez les gratuités et les tarifs du Passeport."}}, {"@type": "Question", "name": "Le parking est-il compris ?", "acceptedAnswer": {"@type": "Answer", "text": "Le calcul distingue le parking par visite et le parking inclus dans une formule. Vérifiez les conditions officielles."}}, {"@type": "Question", "name": "Les liens de réservation sont-ils partenaires ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. Chest0 peut recevoir une commission sans surcoût pour vous. Le prix final est celui du vendeur."}}]}</script></head>
+<body><!-- chest0-site-bar --><div class="c0bar" role="navigation" aria-label="Menu Chest0"><a class="c0bar-brand" href="/" title="Retour à l’accueil chest0.fr">Chest0</a><div class="c0bar-links"><a href="/">Accueil</a><a href="/pages/livres.html">Livres</a><a href="/pages/podcast.html">Podcast</a><a href="/pages/articles.html">Blog</a><a href="/pages/produits.html">Produits</a><a href="/outils/" aria-current="page">Outils gratuits</a><a href="/jeux/games-studio/">Jeux gratuits</a><a href="/pages/apropos.html">À propos</a></div></div>
+<header class="band"><div class="wrap"><h1>Château de Versailles : comparateur de pass et billets</h1><p class="lead">Comparez les coûts des billets et des formules de Château de Versailles selon vos visites et votre groupe. Calculateur gratuit Chest0.</p><nav class="tabs" aria-label="Choix du lieu"><a href="../">Tous les calculateurs</a><a href="../disneyland/">Disneyland Paris</a><a href="../parc-asterix/">Parc Astérix</a><a href="../beauval/">ZooParc de Beauval</a><a href="../paris-museum-pass/">Paris Museum Pass</a><a href="../aquarium-de-paris/">Aquarium de Paris</a><a href="../france-miniature/">France Miniature</a><a href="../futuroscope/">Futuroscope</a><a href="../chateau-de-versailles/" aria-current="page">Château de Versailles</a><a href="../puy-du-fou/">Puy du Fou</a><a href="../parc-spirou/">Parc Spirou</a><a href="../jardin-dacclimatation/">Jardin d’Acclimatation</a></nav></div></header><main class="band"><div class="wrap grid"><form id="f"><fieldset><legend>Votre simulation</legend><div class="row"><label for="a">Visiteurs adultes payants</label><input id="a" type="number" min="0" step="1" value="2"></div><div class="row"><label for="v">Visites prévues</label><input id="v" type="number" min="1" max="365" step="1" value="3"></div><div class="row"><label for="ta">Billet adulte (€)</label><input id="ta" type="number" min="0" step="0.01" value=""></div><div class="row"><label for="pa">Carte SOLO (€)</label><input id="pa" type="number" min="0" step="0.01" value="65"></div><div class="row"><label for="pk">Carte DUO (€)</label><input id="pk" type="number" min="0" step="0.01" value="98"></div><div class="row"><label for="park">Parking par visite (€)</label><input id="park" type="number" min="0" step="0.01" value="0"></div><label class="chk"><input type="checkbox" id="included" > Parking inclus dans la formule</label><p class="note">Tarifs non confirmés : saisissez les montants officiels correspondant à votre visite. SOLO 65 €, DUO 98 € (titulaire et invité). Comptez uniquement les visiteurs payants ; vérifiez les gratuités et les tarifs du Passeport. <a href="https://www.chateauversailles.fr/preparer-ma-visite/billets-tarifs">Source officielle</a></p></fieldset></form><section class="ticket" aria-live="polite"><p class="small">Château de Versailles</p><p class="verdict" id="verdict">Renseignez les tarifs</p><div class="big" id="bigCost"></div><div class="stub"><div id="bars"></div><p id="threshold"></p><table><thead><tr><th>Option</th><th>Coût total</th></tr></thead><tbody id="breakdown"></tbody></table><div class="actions"><a class="buy" href="https://www.tiqets.com/fr/versailles-attractions-c66594/tickets-for-palace-of-versailles-entry-ticket-gardens-estate-of-trianon-p1130024/?partner=chest0-191958&amp;tq_campaign=pass-annuel-versailles" target="_blank" rel="sponsored noopener">Voir les billets sur Tiqets</a><button class="share" id="share" type="button">Partager mon calcul</button></div><p class="affnote">Lien partenaire : Chest0 peut percevoir une commission, sans surcoût pour vous.</p><p id="copied" role="status"></p></div></section></div></main><section class="band"><div class="wrap"><h2>Voiture ou transports en commun ?</h2><fieldset><div class="row"><label for="km">Distance aller-retour (km)</label><input id="km" type="number" min="0" step="0.01" value=""></div><div class="row"><label for="conso">Consommation (L/100 km)</label><input id="conso" type="number" min="0" step="0.01" value="6.5"></div><div class="row"><label for="fuel">Carburant (€/L)</label><input id="fuel" type="number" min="0" step="0.01" value="1.8"></div><div class="row"><label for="toll">Péages aller-retour (€)</label><input id="toll" type="number" min="0" step="0.01" value="0"></div><div class="row"><label for="pt">Transports aller-retour du groupe (€)</label><input id="pt" type="number" min="0" step="0.01" value=""></div><p id="transport" aria-live="polite"></p></fieldset><h2>Questions fréquentes</h2><details><summary>Comment comparer les billets de Château de Versailles ?</summary><p>Saisissez les tarifs correspondant à votre groupe et le nombre de visites envisagées.</p></details><details><summary>Les prix sont-ils garantis ?</summary><p>Tarifs non confirmés : saisissez les montants officiels correspondant à votre visite. SOLO 65 €, DUO 98 € (titulaire et invité). Comptez uniquement les visiteurs payants ; vérifiez les gratuités et les tarifs du Passeport.</p></details><details><summary>Le parking est-il compris ?</summary><p>Le calcul distingue le parking par visite et le parking inclus dans une formule. Vérifiez les conditions officielles.</p></details><details><summary>Les liens de réservation sont-ils partenaires ?</summary><p>Oui. Chest0 peut recevoir une commission sans surcoût pour vous. Le prix final est celui du vendeur.</p></details></div></section><footer class="band"><a href="../">Les 11 calculateurs</a> · <a href="../../">Tous les outils gratuits Chest0</a></footer><script>function calculate(x,mode,parkingIncluded){const {a,k,v,ta,tk,pa,pk,park}=x;const valid=n=>Number.isFinite(n)&&n>=0; if(![a,k,v,park].every(valid)||!Number.isInteger(a)||!Number.isInteger(k)||!Number.isInteger(v)||v<1||v>365||a+k<1||a+k>100)return null; if((a&&!valid(ta))||(k&&!valid(tk)))return null;let daily=(a*(ta||0)+k*(tk||0)+park)*v, pass; if(mode==='duo'){if(k!==0||!valid(pa)||!valid(pk))return null;pass=Math.min(...Array.from({length:Math.floor(a/2)+1},(_,i)=>i*pk+(a-2*i)*pa));}else if(mode==='carnet'){if(!valid(pa))return null;let unit=a*(ta||0)+k*(tk||0), best=Infinity;for(let i=0;i<=Math.ceil((a+k)*v/10);i++){let remaining=Math.max(0,(a+k)*v-i*10);let expensive=Math.max(ta||0,tk||0), cheap=Math.min(ta||0,tk||0);let cheapCount=(ta||0)<=(tk||0)?a*v:k*v;let cost=i*pa+Math.min(remaining,cheapCount)*cheap+Math.max(0,remaining-cheapCount)*expensive;best=Math.min(best,cost);}pass=best;}else{if((a&&!valid(pa))||(k&&!valid(pk)))return null;pass=a*(pa||0)+k*(pk||0);}pass+=parkingIncluded?0:park*v;return {daily,pass};}const $=id=>document.getElementById(id), ids=['a','k','v','ta','tk','pa','pk','park','km','conso','fuel','toll','pt','included'].filter(id=>$(id));const mode="duo",key='chest0-pass-'+"chateau-de-versailles";const num=id=>!$(id)?0:$(id).value.trim()===''?NaN:Number($(id).value);const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});function render(){const x=Object.fromEntries(['a','k','v','ta','tk','pa','pk','park'].map(id=>[id,num(id)]));const r=calculate(x,mode,$('included').checked);$('verdict').textContent=r?(r.pass<r.daily?'La formule est moins chère':r.pass===r.daily?'Coûts identiques':'Les billets sont moins chers'):'Renseignez les tarifs manquants';$('bigCost').textContent=r?eur(Math.min(r.daily,r.pass)):'';$('bars').textContent=r?'Billets : '+eur(r.daily)+' · Formule : '+eur(r.pass):'';let options=r?[['Billets',r.daily],['Formule',r.pass]]:[];let threshold=null;for(let i=1;i<=365;i++){let z=calculate({...x,v:i},mode,$('included').checked);if(z&&z.pass<z.daily){threshold=i;break}}$('threshold').textContent=r?(threshold?'Première économie dès '+threshold+' visite(s) (hypothèses saisies).':'Aucune économie stricte sur 365 visites.') : '';$('breakdown').replaceChildren(...options.map(([label,cost])=>{let tr=document.createElement('tr');for(let t of [label,eur(cost)]){let td=document.createElement('td');td.textContent=t;tr.append(td)}return tr}));let c=num('km')*num('conso')/100*num('fuel')+num('toll')+num('park'),p=num('pt');$('transport').textContent=Number.isFinite(c)&&Number.isFinite(p)?'Voiture : '+eur(c)+' / visite · Transports : '+eur(p)+' / visite':'Renseignez les coûts de trajet pour comparer.';try{localStorage.setItem(key,JSON.stringify(state()))}catch(e){}}function state(){return Object.fromEntries(ids.map(id=>[id,$(id).type==='checkbox'?String($(id).checked):$(id).value]))}let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}const q=new URLSearchParams(location.search);for(const id of ids){let v=q.has(id)?q.get(id):saved[id];if(v!==undefined){if($(id).type==='checkbox')$(id).checked=v==='true';else $(id).value=v;}$(id).addEventListener('input',render)}$('f').addEventListener('submit',e=>e.preventDefault());$('share').addEventListener('click',async()=>{let u=location.origin+location.pathname+'?'+new URLSearchParams(state());try{await navigator.clipboard.writeText(u);$('copied').textContent='Lien copié.'}catch(e){$('copied').textContent=u}});render();</script></body></html>
