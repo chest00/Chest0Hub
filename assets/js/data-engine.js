@@ -38,15 +38,9 @@ const Chest0Data = {
 
     getRootPath() {
 
-        const insidePagesFolder =
-            window.location.pathname.includes(
-                "/pages/"
-            );
-
-
-        return insidePagesFolder
-            ? "../"
-            : "./";
+        // Site servi à la racine du domaine (chest0.fr) : chemin absolu,
+        // valable aussi dans les sous-dossiers (/bien-etre/, /pro/…).
+        return "/";
     },
 
 

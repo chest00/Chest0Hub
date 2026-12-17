@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chest0 Photo Cleaner — retrouvez vos photos en double, sans rien envoyer</title>
+<meta name="description" content="Retrouvez vos photos en double directement dans votre navigateur. Aucun compte, aucun envoi : chaque fichier reçoit une empreinte (SHA-256) calculée sur votre appareil. Lecture seule. Gratuit, licence Premium à 9,90 € en option.">
+<link rel="canonical" href="https://chest0.fr/photo-cleaner/fr/">
+<link rel="alternate" hreflang="en" href="https://chest0.fr/photo-cleaner/">
+<link rel="alternate" hreflang="fr" href="https://chest0.fr/photo-cleaner/fr/">
+<link rel="alternate" hreflang="x-default" href="https://chest0.fr/photo-cleaner/">
+<link rel="icon" href="../../assets/icons/chest0-mark.svg">
+<meta property="og:title" content="Chest0 Photo Cleaner — vos photos en double, sans rien envoyer">
+<meta property="og:description" content="Le détecteur de photos en double qui fonctionne entièrement dans votre navigateur. Aucun compte, aucun envoi, rien n'est supprimé.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chest0.fr/photo-cleaner/fr/">
+<meta property="og:site_name" content="Chest0">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://chest0.fr/assets/images/products/photo-cleaner-en-1200x630.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chest0 Photo Cleaner — vos photos en double, sans rien envoyer">
+<meta name="twitter:description" content="Le détecteur de photos en double qui fonctionne entièrement dans votre navigateur. Aucun compte, aucun envoi, rien n'est supprimé.">
+<meta name="twitter:image" content="https://chest0.fr/assets/images/products/photo-cleaner-en-1200x630.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Chest0 Photo Cleaner",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Navigateur web (Chrome ou Edge recommandés)",
+  "description": "Retrouve les photos en double exactes directement dans le navigateur. Les fichiers sont analysés localement (SHA-256) et jamais envoyés. Lecture seule : rien n'est déplacé ni supprimé.",
+  "url": "https://chest0.fr/photo-cleaner/fr/",
+  "image": "https://chest0.fr/assets/images/products/photo-cleaner-en-1200x630.jpg",
+  "inLanguage": ["en", "fr"],
+  "author": {"@type": "Organization", "name": "Chest0", "url": "https://chest0.fr/"},
+  "offers": [
+    {"@type": "Offer", "name": "Gratuit", "price": "0", "priceCurrency": "EUR"},
+    {"@type": "Offer", "name": "Licence Premium", "price": "9.90", "priceCurrency": "EUR", "url": "https://fitfrenzy00.gumroad.com/l/chest0-photo-cleaner-premium", "availability": "https://schema.org/InStock"}
+  ]
+}
+</script>
+<style>
+:root{--bg:#0a0a0d;--panel:#14141a;--line:#26262f;--text:#f4f4f6;--muted:#a4a4b0;--gold:#d8b86a;--gold2:#c9a24f}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700;letter-spacing:.02em}
+.brand img{width:30px;height:30px}
+.lang{font-size:14px;color:var(--muted);text-decoration:none;border:1px solid var(--line);padding:6px 12px;border-radius:999px}
+.lang:hover{color:var(--text);border-color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:48px;align-items:center;padding:72px 0 56px}
+.kicker{color:var(--gold);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.08;margin:0 0 18px;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.lead{color:var(--muted);font-size:19px;margin:0 0 28px;max-width:34em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ph-badge{display:inline-block;margin-top:18px;line-height:0}.ph-badge img{width:250px;height:54px}
+.btn{display:inline-block;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn-gold{background:var(--gold);color:#16130b}
+.btn-gold:hover{background:#e6c97f}
+.btn-line{border:1px solid var(--line);color:var(--text)}
+.btn-line:hover{border-color:var(--muted)}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px}
+.demo-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ph{border:2px solid var(--line);border-radius:12px;padding:8px;background:#1b1b23}
+.ph div{height:86px;border-radius:8px;background:linear-gradient(135deg,#2c3a55,#1f2738)}
+.ph:nth-child(3) div{background:linear-gradient(135deg,#3b2f2a,#262022)}
+.ph p{margin:8px 0 2px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.ph.dup{border-color:var(--gold)}
+.ph.dup p{color:var(--gold)}
+.demo-foot{margin-top:14px;font-size:14px;color:var(--gold);font-weight:600}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 26px;letter-spacing:-.01em}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15.5px}
+.ico{font-size:22px;margin-bottom:10px;display:block}
+ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+ol.steps li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;color:var(--muted);font-size:15.5px}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--gold);color:#16130b;font-weight:800;margin-bottom:12px}
+ol.steps strong{display:block;color:var(--text);font-size:17px;margin-bottom:6px}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px}
+.plan.pro{border-color:var(--gold)}
+.price{font-size:34px;font-weight:800;margin:6px 0 2px}
+.price small{font-size:15px;color:var(--muted);font-weight:500}
+.plan ul{padding-left:20px;color:var(--muted);margin:14px 0 22px}
+.plan li{margin:6px 0}
+.limit{background:#17150f;border:1px solid #3a3220;border-radius:14px;padding:18px 20px;color:#e8dcc0;font-size:15.5px;margin-top:22px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 12px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);margin:10px 0 0}
+footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--muted)}
+@media (max-width:860px){
+ .hero{grid-template-columns:1fr;padding:44px 0 36px;gap:32px}
+ .cards,ol.steps,.plans{grid-template-columns:1fr}
+}
+</style>
+<script src="/assets/js/analytics.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <a class="brand" href="https://chest0.fr/"><img src="../../assets/icons/chest0-mark.svg" alt="" width="30" height="30">Chest0</a>
+  <a class="lang" href="/photo-cleaner/" hreflang="en" lang="en">English</a>
+ </div>
+</header>
+
+<main>
+ <div class="wrap">
+  <div class="hero">
+   <div>
+    <p class="kicker">Vos photos restent chez vous</p>
+    <h1>Retrouvez vos photos en double.<br><span>Sans en envoyer une seule.</span></h1>
+    <p class="lead">Chest0 Photo Cleaner compare vos photos directement dans votre navigateur. Aucun compte, aucun envoi, aucun pistage. Il vous montre les copies exactes, et c'est vous qui décidez quoi en faire.</p>
+    <div class="cta">
+     <a class="btn btn-gold" href="https://chest0-photo-license-verify.jmssosse.workers.dev/index.html">Ouvrir l'application gratuite</a>
+     <a class="btn btn-line" href="#tarifs">Voir le Premium</a>
+    </div>
+    <a class="ph-badge" href="https://www.producthunt.com/products/chest0-photo-cleaner?utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-chest0-photo-cleaner" target="_blank" rel="noopener"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1346329&amp;theme=dark" alt="Chest0 Photo Cleaner sur Product Hunt" width="250" height="54" loading="lazy"></a>
+    <p class="note">Idéal dans Chrome ou Edge sur ordinateur. Fonctionne hors connexion après la première visite.</p>
+   </div>
+   <div class="demo" aria-hidden="true">
+    <div class="demo-top"><span>Mes photos</span><span>Analyse locale</span></div>
+    <div class="grid">
+     <div class="ph dup"><div></div><p>Identique</p></div>
+     <div class="ph dup"><div></div><p>Identique</p></div>
+     <div class="ph"><div></div><p>Unique</p></div>
+     <div class="ph dup"><div></div><p>Identique</p></div>
+    </div>
+    <p class="demo-foot">✓ 1 groupe de doublons trouvé · 0 fichier envoyé</p>
+   </div>
+  </div>
+ </div>
+
+ <section>
+  <div class="wrap">
+   <h2>Pensé pour protéger votre vie privée</h2>
+   <div class="cards">
+    <div class="card"><span class="ico">🔒</span><h3>100 % local</h3><p>Chaque fichier reçoit une empreinte numérique (SHA-256) calculée dans votre navigateur. Vos photos ne quittent jamais votre appareil.</p></div>
+    <div class="card"><span class="ico">👁️</span><h3>Lecture seule</h3><p>Rien n'est déplacé, renommé ni supprimé. Vous examinez chaque groupe de doublons et gardez le contrôle.</p></div>
+    <div class="card"><span class="ico">⚡</span><h3>Sans compte</h3><p>Ouvrez la page et commencez. Pas d'inscription, rien à installer, aucun pistage.</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Comment ça marche</h2>
+   <ol class="steps">
+    <li><strong>Choisissez vos photos</strong>Sélectionnez quelques images ou un dossier entier.</li>
+    <li><strong>Lancez l'analyse locale</strong>L'application calcule l'empreinte de chaque fichier sur votre appareil.</li>
+    <li><strong>Examinez les doublons</strong>Voyez les groupes de photos identiques avec un aperçu, puis faites le tri vous-même.</li>
+   </ol>
+  </div>
+ </section>
+
+ <section id="tarifs">
+  <div class="wrap">
+   <h2>Gratuit. Premium si vous voulez plus.</h2>
+   <div class="plans">
+    <div class="plan">
+     <h3>Gratuit</h3>
+     <p class="price">0 €</p>
+     <ul>
+      <li>Détection des doublons exacts (jusqu'à 2 000 fichiers par sélection)</li>
+      <li>Aperçu de chaque groupe de doublons</li>
+      <li>Export du rapport au format JSON</li>
+      <li>Fonctionne hors connexion après la première visite</li>
+     </ul>
+     <a class="btn btn-line" href="https://chest0-photo-license-verify.jmssosse.workers.dev/index.html">Ouvrir l'application gratuite</a>
+    </div>
+    <div class="plan pro">
+     <h3>Licence Premium</h3>
+     <p class="price">9,90 € <small>paiement unique</small></p>
+     <ul>
+      <li>Tout ce qui est gratuit</li>
+      <li>Rapport d'analyse détaillé</li>
+      <li>Export de vos résultats au format CSV</li>
+      <li>Sans abonnement</li>
+     </ul>
+     <a class="btn btn-gold" href="https://fitfrenzy00.gumroad.com/l/chest0-photo-cleaner-premium">Obtenir le Premium</a>
+    </div>
+   </div>
+   <p class="limit"><strong>Une limite, en toute transparence :</strong> Photo Cleaner trouve uniquement les copies exactes. Une photo redimensionnée ou recompressée a une empreinte différente : les photos simplement ressemblantes ne sont pas encore détectées.</p>
+  </div>
+ </section>
+
+ <section>
+  <div class="wrap">
+   <h2>Questions fréquentes</h2>
+   <details><summary>Mes photos sont-elles envoyées quelque part ?</summary><p>Non. La comparaison se fait entièrement dans votre navigateur. Seule l'activation du Premium contacte un serveur, pour vérifier votre clé de licence, et aucune photo n'est envoyée.</p></details>
+   <details><summary>Peut-il supprimer mes photos par erreur ?</summary><p>Non. L'application est en lecture seule : elle ne déplace, ne renomme et ne supprime jamais aucun fichier.</p></details>
+   <details><summary>Quels navigateurs sont compatibles ?</summary><p>Google Chrome ou Microsoft Edge sur ordinateur donnent les meilleurs résultats (sélection de dossiers, aperçu des photos HEIC). Les autres navigateurs fonctionnent selon leurs possibilités.</p></details>
+   <details><summary>Comment activer le Premium ?</summary><p>Votre clé de licence figure dans votre reçu Gumroad. Ouvrez l'application, cliquez sur « Activer une licence Premium » et collez la clé. Une connexion Internet n'est nécessaire que pour l'activation.</p></details>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <span>© 2026 Chest0 · Des outils simples qui respectent votre vie privée</span>
+  <span><a href="https://chest0-photo-license-verify.jmssosse.workers.dev/help.html">Aide, conditions de licence et confidentialité</a> · <a href="/outils/">Tous les outils</a> · <a href="https://chest0.fr/">chest0.fr</a></span>
+ </div>
+</footer>
+</body>
+</html>

@@ -21,17 +21,31 @@
     capture_pageleave: true,
     autocapture: true
   });
+  // Univers et rubrique de chaque page : rattachés à tous les événements.
+  var path = location.pathname;
+  var meta = document.querySelector('meta[name="chest0-rubrique"]');
+  var rubrique = meta ? meta.content : "";
+  var univers = path === "/" || path === "/index.html" ? "accueil" :
+    /^\/pro\//.test(path) ? "pro" :
+    (/^\/(outils|jeux|photo-cleaner)\//.test(path) || rubrique === "numerique") ? "outils" : "bien-etre";
+  posthog.register({ univers: univers, rubrique: rubrique });
+  // Inscription confirmée : la page /guide/merci/ n'est atteinte qu'après la confirmation de l'e-mail (double confirmation Brevo).
+  if (/^\/guide\/merci\/?/.test(path)) posthog.capture("newsletter_inscription_confirmee", { page: path });
   // Clics vers les boutiques (Gumroad, Amazon, Kobo, Spotify…) : un événement clair par clic.
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
     if (!a) return;
     var url;
     try { url = new URL(a.href, location.href); } catch (e) { return; }
-    if (url.hostname === location.hostname) return;
+    var bloc = a.closest("[data-cta]");
+    if (url.hostname === location.hostname) {
+      if (bloc) posthog.capture("clic_cta", { cta: bloc.getAttribute("data-cta"), destination: url.pathname, page: location.pathname });
+      return;
+    }
     var d = url.hostname.replace(/^www\./, "");
     var boutique = /gumroad\.com$/.test(d) ? "Gumroad" : /amazon\.|amzn\./.test(d) ? "Amazon" :
       /kobo\.com$/.test(d) ? "Kobo" : /spotify\.com$/.test(d) ? "Spotify" :
-      /workers\.dev$/.test(d) ? "Photo Cleaner" : /payhip\.com$/.test(d) ? "Payhip" :
+      /^chest0-photo-license-verify\./.test(d) ? "Photo Cleaner" : /workers\.dev$/.test(d) ? "Cloudflare Worker" : /payhip\.com$/.test(d) ? "Payhip" :
       /etsy\.com$/.test(d) ? "Etsy" : /comeup\.com$/.test(d) ? "ComeUp" :
       /fiverr\.com$/.test(d) ? "Fiverr" : /itch\.io$/.test(d) ? "itch.io" :
       /play\.google\.com$/.test(d) ? "Google Play" : /podcasts\.apple\.com$/.test(d) ? "Apple Podcasts" :
@@ -40,13 +54,14 @@
       boutique: boutique,
       destination: url.origin + url.pathname,
       texte: (a.textContent || "").trim().slice(0, 80),
-      page: location.pathname
+      page: location.pathname,
+      cta: bloc ? bloc.getAttribute("data-cta") : ""
     });
   }, true);
-  // Inscriptions à la newsletter (formulaire Brevo) : un événement par envoi du formulaire.
+  // Newsletter (formulaire Brevo) : envoi du formulaire = tentative, pas encore une inscription confirmée.
   document.addEventListener("submit", function (ev) {
     var f = ev.target;
     if (!f || f.id !== "sib-form") return;
-    posthog.capture("inscription_newsletter", { page: location.pathname });
+    posthog.capture("newsletter_formulaire_envoye", { page: location.pathname }); // tentative : la confirmation est mesurée sur /guide/merci/
   }, true);
 })();
