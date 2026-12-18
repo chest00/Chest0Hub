@@ -1,5 +1,5 @@
 // Mon élixir du jour — cache hors connexion. Changer VERSION à chaque mise en ligne.
-const VERSION = 'elixir-v4';
+const VERSION = 'elixir-v5';
 const ASSETS = ['./', './index.html', './app.js', './engine.mjs', './elixir.css', './elixirs.json',
   './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   '../socle/chest0-apps.js', '../socle/chest0-apps.css'];
@@ -27,23 +27,28 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   const url = new URL(req.url);
   if (req.method !== 'GET' || url.origin !== location.origin) return;
-  // Ouverture de l'appli : la page en cache, quelle que soit l'adresse exacte.
+  // Ouverture de l'appli : la page en cache tout de suite (aucune attente du réseau,
+  // indispensable sur iPhone), puis mise à jour discrète en arrière-plan.
   if (req.mode === 'navigate' && url.pathname.startsWith(SCOPE)) {
     e.respondWith((async () => {
-      try {
-        const net = await fetch(req);
-        if (net.ok && !net.redirected) (await caches.open(VERSION)).put('./', net.clone());
+      const hit = (await caches.match('./', { ignoreSearch: true })) || (await caches.match('./index.html', { ignoreSearch: true }));
+      const update = fetch(req).then(async (net) => {
+        if (net.ok && !net.redirected) await (await caches.open(VERSION)).put('./', net.clone());
         return net;
-      } catch {
-        return (await caches.match('./', { ignoreSearch: true })) || (await caches.match('./index.html', { ignoreSearch: true })) || Response.error();
-      }
+      });
+      if (hit) { e.waitUntil(update.catch(() => {})); return hit; }
+      try { return await update; } catch { return Response.error(); }
     })());
     return;
   }
-  // Recettes : réseau d'abord (mises à jour), cache sinon.
+  // Recettes : cache d'abord, mise à jour en arrière-plan.
   if (url.pathname.endsWith('/elixirs.json')) {
-    e.respondWith(fetch(req).then((r) => { if (r.ok) { const c = r.clone(); caches.open(VERSION).then((x) => x.put('./elixirs.json', c)); } return r; })
-      .catch(() => caches.match('./elixirs.json', { ignoreSearch: true })));
+    e.respondWith((async () => {
+      const hit = await caches.match('./elixirs.json', { ignoreSearch: true });
+      const update = fetch(req).then(async (r) => { if (r.ok) await (await caches.open(VERSION)).put('./elixirs.json', r.clone()); return r; });
+      if (hit) { e.waitUntil(update.catch(() => {})); return hit; }
+      return update;
+    })());
     return;
   }
   // Le reste : cache d'abord.
