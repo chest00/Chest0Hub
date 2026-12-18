@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon élixir du jour — l'appli Chest0</title>
+<meta name="description" content="Choisissez votre objectif (énergie, sommeil, stress…) et recevez en 3 touches un élixir adapté, avec quantités, préparation et bienfaits. Profil de sécurité inclus (grossesse, traitements, allergies).">
+<meta name="chest0-rubrique" content="elixirs">
+<meta name="theme-color" content="#09090d">
+<link rel="canonical" href="https://chest0.fr/apps/elixir/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta property="og:title" content="Mon élixir du jour — l'appli Chest0">
+<meta property="og:description" content="Un élixir adapté à votre objectif en 3 touches, avec un profil de sécurité intégré.">
+<meta property="og:image" content="https://chest0.fr/assets/images/og/chest0-elixirs.jpg">
+<meta property="og:url" content="https://chest0.fr/apps/elixir/">
+<link rel="stylesheet" href="../socle/chest0-apps.css">
+<link rel="stylesheet" href="./elixir.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mon élixir du jour","url":"https://chest0.fr/apps/elixir/","applicationCategory":"HealthApplication","operatingSystem":"Tous (navigateur)","inLanguage":"fr","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Version gratuite : 3 recettes par jour"},{"@type":"Offer","price":"7.99","priceCurrency":"EUR","description":"Version complète, paiement unique"}],"publisher":{"@type":"Organization","name":"Chest0","url":"https://chest0.fr/"}}</script>
+</head>
+<body>
+<header class="c0-top">
+  <a class="logo" href="/" aria-label="Retour à chest0.fr">Chest0</a>
+  <h1>Mon élixir du jour</h1>
+  <span class="c0-badge" id="badge" hidden>Complet</span>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="c0-nav" aria-label="Navigation de l'appli">
+  <button data-go="accueil" aria-current="page"><span aria-hidden="true">🍵</span>Élixir</button>
+  <button data-go="favoris"><span aria-hidden="true">★</span>Favoris</button>
+  <button data-go="courses"><span aria-hidden="true">🧺</span>Courses</button>
+  <button data-go="profil"><span aria-hidden="true">🛡️</span>Sécurité</button>
+  <button data-go="aide"><span aria-hidden="true">?</span>Aide</button>
+</nav>
+<noscript><p style="padding:1rem">Cette appli a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="/assets/js/analytics.js" defer></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -14,3 +14,4 @@ exclude:
   - data/navigation.json
   - data/settings.json
   - config
+  - workers

@@ -202,7 +202,7 @@ PILIERS = [
             ("Les précautions d’abord", "Quelques ingrédients courants ont de vraies contre-indications : réglisse et tension, curcuma et anticoagulants, pamplemousse et médicaments. Chaque article les détaille."),
             ("La régularité plutôt que les doses fortes", "Une tasse par jour, dans un rituel, vaut mieux que de grandes quantités d’un ingrédient « miracle »."),
         ],
-        "outils_html": '<aside class="post-gift" data-cta="pilier-elixirs-outils"><p class="post-gift-title">🎁 Le guide gratuit pour bien démarrer</p><p>Recevez « 5 élixirs pour bien démarrer » : cinq recettes simples, faciles à trouver en magasin, avec les précautions utiles.</p><p><a class="post-offer-btn" href="/guide/">Recevoir le guide gratuit</a></p></aside>',
+        "outils_html": '<aside class="post-gift" data-cta="pilier-elixirs-outils"><p class="post-gift-title">🍵 L’appli Mon élixir du jour</p><p>Choisissez votre objectif et recevez en 3 touches un élixir adapté, avec les quantités et la préparation. Le profil de sécurité écarte automatiquement les recettes déconseillées (grossesse, traitements, allergies). 3 élixirs gratuits par jour. Et pour démarrer : le <a href="/guide/">guide gratuit « 5 élixirs pour bien démarrer »</a>.</p><p><a class="post-offer-btn" href="/apps/elixir/">Ouvrir l’appli gratuite</a></p></aside>',
         "groupes": [
             ("Les bases et les épices", ["/blog/elixirs-naturels-epices-vitalite-sante-naturelle.html", "/blog/lelixir-au-gingembre-lalchimie-du-feu.html", "/blog/elixir-naturel-laurier-cannelle-bien-etre.html", "/blog/lelixir-aux-clous-de-girofle-un.html"]),
             ("Le soir et le sommeil", ["/blog/tisane-pour-dormir-recettes.html", "/blog/elixir-a-la-cerise-acidulee-sommeil.html", "/blog/elixir-au-rooibos-sans-theine.html", "/blog/elixir-au-tulsi-basilic-sacre.html"]),
@@ -262,7 +262,7 @@ FOOTER = """    <footer>
             <strong data-profile="brand">Chest0</strong>
             <p>© <span id="current-year"></span> <span data-profile="copyright">Chest0 JM.S.</span></p>
             <p class="footer-partner"><a href="/pages/produits.html#partenaires">Devenir partenaire (30&nbsp;% de commission)</a></p>
-            <p class="footer-legal"><a href="/pages/mentions-legales.html">Mentions légales</a> · <a href="/pages/apropos.html#confidentialite">Confidentialité</a></p>
+            <p class="footer-legal"><a href="/pages/mentions-legales.html">Mentions légales</a> · <a href="/pages/conditions-utilisation.html">Conditions d'utilisation</a> · <a href="/pages/apropos.html#confidentialite">Confidentialité</a></p>
             <a href="/">Retour à l'accueil</a>
         </div>
     </footer>
