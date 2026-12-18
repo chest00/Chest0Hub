@@ -92,6 +92,8 @@ try:
         ctx2.set_offline(True)
         q.reload(); q.wait_for_selector('[data-obj]', timeout=5000)
         t('fonctionne hors connexion après la 1re visite', q.is_visible('[data-obj]'))
+        q.goto(URL + '?source=icone', wait_until='domcontentloaded'); q.wait_for_selector('[data-obj], #go-prof, #none', timeout=5000)
+        t('hors connexion : adresse avec paramètre ouverte', True)
         q.click('[data-go=aide]'); q.wait_for_timeout(500)
         t('aide : indique « prête sans internet »', 'Prête à fonctionner sans internet' in q.text_content('#offline-state'))
         ctx2.set_offline(False)

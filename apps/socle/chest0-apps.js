@@ -158,7 +158,9 @@ export function setupInstall(button) {
 /* ---------- Service worker ---------- */
 export function registerSW(url = './sw.js') {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-    navigator.serviceWorker.register(url).catch(() => {});
+    window.__c0sw = navigator.serviceWorker.register(url)
+      .then((reg) => { try { navigator.storage?.persist?.(); } catch { /* facultatif */ } return reg; })
+      .catch((e) => { window.__c0swError = String(e && e.message || e); return null; });
   }
 }
 

@@ -241,12 +241,27 @@ const screens = {
 /* Indique si l'appli est prête à fonctionner sans internet sur cet appareil. */
 async function offlineState(el) {
   if (!el) return;
-  let ready = false;
-  try { ready = (await caches.keys()).some((k) => k.startsWith('elixir-')) && !!(await caches.match('./elixirs.json', { ignoreSearch: true })); } catch { /* indisponible */ }
+  const etat = { sw: 'non pris en charge', fichiers: 0, recettes: false };
+  try {
+    if ('serviceWorker' in navigator) {
+      const reg = await navigator.serviceWorker.getRegistration();
+      etat.sw = reg?.active ? 'actif' : reg?.installing || reg?.waiting ? 'en installation' : window.__c0swError ? 'erreur : ' + window.__c0swError : 'absent';
+      etat.controle = !!navigator.serviceWorker.controller;
+    }
+    for (const k of await caches.keys()) {
+      if (!k.startsWith('elixir-')) continue;
+      const c = await caches.open(k);
+      etat.fichiers = Math.max(etat.fichiers, (await c.keys()).length);
+    }
+    etat.recettes = !!(await caches.match('./elixirs.json', { ignoreSearch: true }));
+  } catch (e) { etat.erreur = String(e && e.message || e); }
+  const ready = etat.sw === 'actif' && etat.recettes && etat.fichiers >= 10;
   el.className = 'c0-msg ' + (ready ? 'ok' : 'err');
-  el.textContent = ready
+  el.innerHTML = (ready
     ? '✔ Prête à fonctionner sans internet sur cet appareil.'
-    : '⏳ Pas encore prête hors connexion : gardez internet, laissez l\'appli ouverte 10 secondes, puis revenez sur cet écran.';
+    : '⏳ Pas encore prête hors connexion : gardez internet, laissez l\'appli ouverte 10 secondes, puis revenez sur cet écran.')
+    + `<br><small>Code technique : SW ${esc(etat.sw)} · contrôle ${etat.controle ? 'oui' : 'non'} · ${etat.fichiers} fichiers · recettes ${etat.recettes ? 'oui' : 'non'}${etat.erreur ? ' · ' + esc(etat.erreur) : ''}</small>`;
+  if (!ready && etat.sw === 'en installation') setTimeout(() => offlineState(el), 2000);
 }
 
 function excludedHtml(ex) {
