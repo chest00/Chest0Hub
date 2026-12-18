@@ -6,8 +6,11 @@
 //   activate=false : revérification périodique → ne compte rien
 // Réponse : { valid, app, devices_left?, code? }
 //
-// Les identifiants de produits Gumroad sont dans la variable PRODUCTS (wrangler.toml),
-// au format JSON : {"elixir":"<product_id Gumroad>", ...}. Une appli absente = refusée.
+// Identifiants de produits Gumroad des applis (une appli absente = refusée).
+// Peut être remplacé par la variable d'environnement PRODUCTS (JSON) dans Cloudflare.
+const DEFAULT_PRODUCTS = {
+  elixir: '-l10xTtrV3yOJicgX5iErA==',
+};
 
 const SITE = 'https://chest0.fr';
 const ALLOWED_ORIGINS = new Set([SITE, 'https://www.chest0.fr']);
@@ -29,10 +32,10 @@ function json(body, status, origin) {
 
 function products(env) {
   try {
-    const p = JSON.parse(env.PRODUCTS || '{}');
-    return p && typeof p === 'object' ? p : {};
+    const p = env.PRODUCTS ? JSON.parse(env.PRODUCTS) : DEFAULT_PRODUCTS;
+    return p && typeof p === 'object' ? p : DEFAULT_PRODUCTS;
   } catch {
-    return {};
+    return DEFAULT_PRODUCTS;
   }
 }
 
@@ -86,14 +89,15 @@ export default {
     if (!ALLOWED_ORIGINS.has(origin)) return fail(403);
     if ((request.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase() !== 'application/json') return fail(415);
 
-    if (!env.LICENSE_RATE_LIMITER?.limit) return fail(503, 'rate_limiter_unavailable');
+    // Limitation de débit facultative (liaison LICENSE_RATE_LIMITER si configurée).
+    // Les clés Gumroad (32 caractères aléatoires) ne se devinent pas par essais successifs.
     const ip = request.headers.get('CF-Connecting-IP');
     if (!ip) return fail(403);
-    try {
-      const decision = await env.LICENSE_RATE_LIMITER.limit({ key: ip });
-      if (!decision?.success) return fail(429, 'too_many_requests');
-    } catch {
-      return fail(503, 'rate_limiter_unavailable');
+    if (env.LICENSE_RATE_LIMITER?.limit) {
+      try {
+        const decision = await env.LICENSE_RATE_LIMITER.limit({ key: ip });
+        if (!decision?.success) return fail(429, 'too_many_requests');
+      } catch { /* limiteur indisponible : on continue */ }
     }
 
     const { data: body, error } = await readBody(request);

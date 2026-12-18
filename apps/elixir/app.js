@@ -6,8 +6,7 @@ import {
 } from './engine.mjs';
 
 const APP = 'elixir';
-// Mettre l'adresse de la fiche Gumroad quand elle existe : 'https://fitfrenzy00.gumroad.com/l/elixir-du-jour'
-const BUY_URL = null;
+const BUY_URL = 'https://fitfrenzy00.gumroad.com/l/elixir-du-jour';
 const PRICE = '7,99 €';
 const FREE_PER_DAY = 3;
 const FREE_FAVS = 5;

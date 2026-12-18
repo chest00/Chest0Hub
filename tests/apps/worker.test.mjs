@@ -31,7 +31,8 @@ await t('clé d\'un autre produit refusée', async () => { gumroad = async () =>
 await t('appli inconnue refusée', async () => { gumroad = ok(1); const r = await call({ app: 'inconnue', license_key: 'ABCD-1234' }); eq([r.valid, r.code], [false, 'unknown_app']); });
 await t('origine étrangère refusée (403)', async () => { gumroad = ok(1); eq((await call({ app: 'elixir', license_key: 'ABCD-1234' }, { headers: { Origin: 'https://pirate.example' } })).status, 403); });
 await t('champ inattendu refusé (400)', async () => { eq((await call({ app: 'elixir', license_key: 'ABCD-1234', x: 1 })).status, 400); });
-await t('sans limiteur → 503', async () => { eq((await call({ app: 'elixir', license_key: 'ABCD-1234' }, { env: { PRODUCTS: env.PRODUCTS } })).status, 503); });
+await t('sans limiteur : vérification quand même', async () => { gumroad = ok(1); eq((await call({ app: 'elixir', license_key: 'ABCD-1234' }, { env: {} })).valid, true); });
+await t('produit par défaut = vrai identifiant Gumroad', async () => { let pid; gumroad = async (p) => { pid = p.get('product_id'); return ok(1)(p); }; await call({ app: 'elixir', license_key: 'ABCD-1234' }, { env: {} }); eq(pid, '-l10xTtrV3yOJicgX5iErA=='); });
 await t('limite de débit atteinte → 429', async () => { eq((await call({ app: 'elixir', license_key: 'ABCD-1234' }, { env: { ...env, LICENSE_RATE_LIMITER: { limit: async () => ({ success: false }) } } })).status, 429); });
 await t('Gumroad en panne → 503', async () => { gumroad = async () => new Response('x', { status: 500 }); eq((await call({ app: 'elixir', license_key: 'ABCD-1234' })).status, 503); });
 

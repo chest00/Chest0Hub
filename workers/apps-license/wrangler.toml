@@ -5,7 +5,7 @@ compatibility_date = "2026-11-01"
 # Identifiants de produits Gumroad des applis compagnons.
 # Ajouter une ligne par appli quand sa fiche Gumroad existe, puis : npx wrangler deploy
 [vars]
-PRODUCTS = '{}'
+PRODUCTS = '{"elixir":"-l10xTtrV3yOJicgX5iErA=="}'
 
 # Limitation obligatoire : 10 vérifications par minute et par adresse IP.
 [[unsafe.bindings]]
