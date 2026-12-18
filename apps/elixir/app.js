@@ -227,14 +227,27 @@ const screens = {
       <div class="c0-card"><b>Gratuit ou complet</b><p class="c0-small">Gratuit : ${FREE_PER_DAY} élixirs par jour parmi ${DATA.recettes.filter((r) => r.gratuit).length}, ${FREE_FAVS} favoris, profil de sécurité. Complet (${PRICE}, une seule fois) : ${DATA.recettes.length} élixirs sans limite, favoris illimités, liste de courses, programme 7 jours, 1 à 4 personnes, image à partager.</p>
       ${complet() ? '<p class="c0-msg ok">✔ Version complète active sur cet appareil.</p>' : (BUY_URL ? '<button class="c0-btn c0-gold" id="off">J\'ai une clé / acheter</button>' : '<button class="c0-btn c0-gold" id="off">La version complète arrive bientôt</button>')}</div>
       <div class="c0-card"><b>Hors connexion</b><p class="c0-small">Après la première ouverture, l'appli fonctionne sans internet. Pour l'avoir comme une vraie appli :</p>
+      <p class="c0-msg" id="offline-state">Vérification…</p>
       <button class="c0-btn" id="install" hidden>📲 Installer sur mon téléphone</button></div>
       <div class="c0-card" data-cta="appli-elixir-guide"><b>Pour aller plus loin</b><p class="c0-small">Chaque recette indique le livre Chest0 dont elle vient. Recevez aussi gratuitement le guide <a href="/guide/">« 5 élixirs pour bien démarrer »</a>.</p></div>
       <p class="c0-small"><a href="/apps/conditions/">Conditions et confidentialité des applis</a> · Contact : <a href="mailto:chest0232&#64;gmail.com">chest0232&#64;gmail.com</a></p>
       <p class="c0-disclaimer">${esc(DISCLAIMER)}</p>`;
     view.querySelector('#off')?.addEventListener('click', () => offer(''));
     setupInstall(view.querySelector('#install'));
+    offlineState(view.querySelector('#offline-state'));
   },
 };
+
+/* Indique si l'appli est prête à fonctionner sans internet sur cet appareil. */
+async function offlineState(el) {
+  if (!el) return;
+  let ready = false;
+  try { ready = (await caches.keys()).some((k) => k.startsWith('elixir-')) && !!(await caches.match('./elixirs.json', { ignoreSearch: true })); } catch { /* indisponible */ }
+  el.className = 'c0-msg ' + (ready ? 'ok' : 'err');
+  el.textContent = ready
+    ? '✔ Prête à fonctionner sans internet sur cet appareil.'
+    : '⏳ Pas encore prête hors connexion : gardez internet, laissez l\'appli ouverte 10 secondes, puis revenez sur cet écran.';
+}
 
 function excludedHtml(ex) {
   if (!ex?.length) return '';
