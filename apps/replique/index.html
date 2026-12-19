@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La bonne réplique — l'appli Chest0</title>
+<meta name="description" content="Ne restez plus sans voix : choisissez à qui vous parlez, ce qui se passe et le ton voulu, et recevez 3 répliques prêtes à dire, avec pourquoi ça marche. Méthode de L'Art de la Répartie.">
+<meta name="chest0-rubrique" content="relations">
+<meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bonne réplique">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://chest0.fr/apps/replique/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta property="og:title" content="La bonne réplique — l'appli Chest0">
+<meta property="og:description" content="La bonne phrase en 30 secondes : 3 répliques prêtes à dire, calmes, drôles ou fermes.">
+<meta property="og:image" content="https://chest0.fr/assets/images/avatar/chest0-logo-1080.jpg">
+<meta property="og:url" content="https://chest0.fr/apps/replique/">
+<link rel="stylesheet" href="../socle/chest0-apps.css">
+<link rel="stylesheet" href="./replique.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"La bonne réplique","url":"https://chest0.fr/apps/replique/","applicationCategory":"LifestyleApplication","operatingSystem":"Tous (navigateur)","inLanguage":"fr","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Version gratuite : 3 répliques par jour"},{"@type":"Offer","price":"7.00","priceCurrency":"EUR","description":"Version complète, paiement unique"}],"publisher":{"@type":"Organization","name":"Chest0","url":"https://chest0.fr/"}}</script>
+</head>
+<body>
+<header class="c0-top">
+  <a class="logo" href="/" aria-label="Retour à chest0.fr">Chest0</a>
+  <h1>La bonne réplique</h1>
+  <span class="c0-badge" id="badge" hidden>Complet</span>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="c0-nav" aria-label="Navigation de l'appli">
+  <button data-go="accueil" aria-current="page"><span aria-hidden="true">💬</span>Réplique</button>
+  <button data-go="carnet"><span aria-hidden="true">★</span>Carnet</button>
+  <button data-go="quiz"><span aria-hidden="true">🎯</span>S'entraîner</button>
+  <button data-go="preparer"><span aria-hidden="true">📝</span>Préparer</button>
+  <button data-go="aide"><span aria-hidden="true">?</span>Aide</button>
+</nav>
+<noscript><p style="padding:1rem">Cette appli a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="/assets/js/analytics.js" defer></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

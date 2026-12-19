@@ -1,0 +1,41 @@
+.hello { margin: .4rem 0 1rem; }
+.hello p { margin: .2rem 0; color: var(--muted); }
+.step { color: var(--gold2); font-size: .85rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
+.list { display: grid; gap: .55rem; }
+.list .c0-tile { min-height: 56px; flex-direction: row; align-items: center; gap: .7rem; }
+.list .c0-tile .ico { font-size: 1.3rem; }
+.card-r { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 1rem; margin: .8rem 0; }
+.card-r .on { color: var(--muted); font-size: .9rem; margin: 0 0 .35rem; }
+.card-r .say { font-size: 1.15rem; font-weight: 650; line-height: 1.4; margin: .2rem 0 .7rem; color: var(--text); }
+.card-r .why, .card-r .avoid { font-size: .92rem; margin: .3rem 0; }
+.card-r .why b { color: var(--ok); }
+.card-r .avoid b { color: var(--err); }
+.card-r .src { font-size: .85rem; margin-top: .5rem; }
+.card-r .row { display: flex; gap: .5rem; margin-top: .7rem; }
+.card-r .row .c0-btn { min-height: 44px; padding: .5rem; font-size: .92rem; }
+.card-r .row .c0-btn + .c0-btn { margin-top: 0; }
+.card-r.lock { opacity: .85; border-style: dashed; }
+.card-r.lock .say { filter: blur(5px); user-select: none; }
+.opt { display: block; width: 100%; text-align: left; margin: .5rem 0; padding: .85rem 1rem; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font: inherit; cursor: pointer; min-height: 48px; }
+.opt.ok { border-color: var(--ok); background: rgba(111,211,155,.12); }
+.opt.ko { border-color: var(--err); background: rgba(255,138,138,.1); }
+.opt:disabled { cursor: default; }
+.fb { margin-top: .8rem; padding: .9rem; border-radius: 12px; background: rgba(215,181,109,.08); border: 1px solid rgba(215,181,109,.35); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; text-align: center; margin: .6rem 0 1rem; }
+.stats div { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: .6rem .3rem; }
+.stats b { display: block; font-size: 1.35rem; color: var(--gold2); }
+.stats span { font-size: .78rem; color: var(--muted); }
+.field { margin: .9rem 0; }
+.field label { display: block; font-weight: 650; margin-bottom: .25rem; }
+.field small { display: block; color: var(--muted); margin-bottom: .35rem; }
+.field textarea, .field input { width: 100%; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--text); padding: .6rem .75rem; font: inherit; min-height: 48px; }
+.field textarea { min-height: 84px; resize: vertical; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.chips button { border: 1px solid var(--line); background: var(--bg2); color: var(--text); border-radius: 99px; padding: .4rem .7rem; font-size: .85rem; cursor: pointer; min-height: 40px; }
+.out { white-space: pre-wrap; }
+.empty { text-align: center; color: var(--muted); padding: 2rem 1rem; }
+.prog { height: 6px; border-radius: 99px; background: rgba(255,255,255,.08); overflow: hidden; margin: .4rem 0 1rem; }
+.prog div { height: 100%; background: var(--gold); }
+.row-btns { display: flex; gap: .6rem; margin-top: .8rem; }
+.row-btns .c0-btn { margin-top: 0; }
+.row-btns .c0-btn + .c0-btn { margin-top: 0; }

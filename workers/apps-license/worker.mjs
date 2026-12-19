@@ -10,6 +10,7 @@
 // Peut être remplacé par la variable d'environnement PRODUCTS (JSON) dans Cloudflare.
 const DEFAULT_PRODUCTS = {
   elixir: '-l10xTtrV3yOJicgX5iErA==',
+  replique: 'loOzC0vEYSRLvz5xpQLEcw==',
 };
 
 const SITE = 'https://chest0.fr';
