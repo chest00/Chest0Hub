@@ -1,0 +1,116 @@
+import json, subprocess, sys, time, datetime
+from playwright.sync_api import sync_playwright
+PORT=8765
+srv=subprocess.Popen([sys.executable,'-m','http.server',str(PORT)],cwd='/home/claude/site',stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+time.sleep(1)
+ok=0; ko=[]
+def check(c,msg):
+    global ok
+    if c: ok+=1
+    else: ko.append(msg); print('ÉCHEC',msg)
+URL=f'http://localhost:{PORT}/apps/sommeil/'
+def iso(d): return d.strftime('%Y-%m-%d')
+try:
+  with sync_playwright() as p:
+    b=p.chromium.launch()
+    for vp,name in (({'width':390,'height':844},'tel'),({'width':1280,'height':800},'pc')):
+        ctx=b.new_context(viewport=vp)
+        pg=ctx.new_page(); errs=[]
+        pg.on('pageerror',lambda e: errs.append(str(e)))
+        pg.on('console',lambda m: errs.append(m.text) if m.type=='error' and 'analytics' not in m.text and '404' not in m.text else None)
+        def lic(route):
+            body=json.loads(route.request.post_data)
+            v= body['license_key']=='BONNE-CLE-1234'
+            route.fulfill(status=200,content_type='application/json',body=json.dumps({'valid':v}))
+        pg.route('**/api/license',lic)
+        pg.goto(URL); pg.wait_for_selector('#go')
+        check('21 jours' in pg.inner_text('main').lower() or 'programme' in pg.inner_text('main').lower(),f'{name} accueil')
+        pg.click('#go')
+        check(pg.locator('.qrow').count()==8,f'{name} 8 questions')
+        for i in range(8): pg.click(f'.qrow:nth-of-type({i+1}) .pill:nth-child({2 + (i%3)}) span')
+        pg.fill('#lever','06:45')
+        pg.click('#q button[type=submit]')
+        pg.wait_for_selector('article.day')
+        check('jour 1 sur 21' in pg.inner_text('main').lower(),f'{name} jour 1')
+        check('fixe ton heure de lever' in pg.inner_text('main').lower(),f'{name} titre jour 1')
+        pg.click('[data-a="0"]'); pg.click('[data-a="1"]'); pg.click('[data-a="2"]')
+        check(pg.evaluate("JSON.parse(localStorage.getItem('chest0.sommeil.faits.1')).length")==3,f'{name} actions cochées')
+        pg.click('#nuit'); pg.wait_for_selector('#fn')
+        pg.click('#fn button[type=submit]')
+        check('qualité' in pg.inner_text('#fn .c0-msg'),f'{name} validation qualité')
+        pg.fill('#couche','23:30'); pg.fill('#endormi','35'); pg.fill('#reveils','1')
+        pg.click('#fn .scale >> nth=0 >> .pill:nth-child(4) span'); pg.click('#fn .scale >> nth=1 >> .pill:nth-child(3) span')
+        pg.click('#fn button[type=submit]')
+        pg.wait_for_selector('#fn',state='detached')
+        check('qualité 4/5' in pg.inner_text('main').lower(),f'{name} nuit enregistrée')
+        # jour 2 pas encore ouvert (programme commencé aujourd'hui)
+        pg.click('#next'); check('s\'ouvre' in pg.inner_text('main').lower() or 'version complète' in pg.inner_text('main').lower(),f'{name} jour 2 fermé le jour 1')
+        # simuler départ il y a 9 jours
+        d=iso(datetime.date.today()-datetime.timedelta(days=9))
+        pg.evaluate(f"(()=>{{const x=JSON.parse(localStorage.getItem('chest0.sommeil.depart'));x.date='{d}';localStorage.setItem('chest0.sommeil.depart',JSON.stringify(x));}})()")
+        pg.reload(); pg.wait_for_selector('.dnav')
+        txt=pg.inner_text('main').lower()
+        check('version complète' in txt and 'jour 10' in txt,f'{name} jour 10 verrouillé en gratuit')
+        for _ in range(7): pg.click('#prev')
+        check('jour 3 sur 21' in pg.inner_text('main').lower(),f'{name} jour 3 ouvert en gratuit')
+        pg.click('#next'); check('débloquer' in pg.inner_text('main').lower(),f'{name} jour 4 verrouillé')
+        pg.click('#off'); pg.wait_for_selector('dialog.c0-sheet')
+        check(pg.get_attribute('dialog a.c0-gold','href')=='https://fitfrenzy00.gumroad.com/l/reset-sommeil-appli',f'{name} lien achat')
+        check('7,99 €' in pg.inner_text('dialog a.c0-gold'),f'{name} prix')
+        pg.fill('#c0-key-in','MAUVAISE-CLE-99'); pg.click('.c0-key button'); pg.wait_for_function("document.querySelector('.c0-msg').textContent.includes('non reconnue')")
+        check(True,'')
+        # journal gratuit
+        pg.click('.c0-close'); pg.click('[data-go=journal]')
+        check(pg.locator('.jt tbody tr').count()==3,f'{name} journal 3 nuits gratuit')
+        check(pg.locator('.chart rect.g').count()==1,f'{name} graphe 1 barre dorée')
+        # outils
+        pg.click('[data-go=outils]'); pg.click('[data-t=resp]')
+        pg.click('[data-min="2"]'); pg.wait_for_timeout(300)
+        check('Inspire' in pg.inner_text('#ph') and 'sur 12' in pg.inner_text('#left'),f'{name} respiration lancée')
+        pg.click('#stop'); check('Terminé' in pg.inner_text('#ph'),f'{name} respiration arrêtée')
+        pg.click('#back'); pg.click('[data-t=rel]'); check('débloquer' in pg.inner_text('main').lower(),f'{name} relâchement verrouillé')
+        pg.click('#back'); pg.click('[data-t="20"]'); check('20 minutes' in pg.inner_text('main').lower(),f'{name} règle 20 min')
+        pg.click('[data-go=plan]'); check('débloquer' in pg.inner_text('main').lower(),f'{name} plan verrouillé')
+        # déblocage
+        pg.click('#off'); pg.fill('#c0-key-in','BONNE-CLE-1234'); pg.click('.c0-key button')
+        pg.wait_for_selector('dialog.c0-sheet',state='detached',timeout=5000)
+        check(pg.is_visible('#badge'),f'{name} badge complet')
+        check('ma routine du soir' in pg.inner_text('main').lower(),f'{name} plan ouvert')
+        pg.click('#g button:nth-child(5)'); pg.click('#g button:nth-child(6)')
+        check(pg.locator('.routine li').count()==2,f'{name} routine 2 gestes')
+        pg.click('[data-up="1"]'); check(pg.inner_text('.routine li:first-child span')=='Infusion du soir',f'{name} ordre routine')
+        pg.fill('[data-h="0"]','21:45'); pg.dispatch_event('[data-h="0"]','change')
+        pg.fill('#p-coucher','22:45'); pg.fill('#p-dif','je garde mon lever')
+        ctx.grant_permissions(['clipboard-read','clipboard-write'])
+        pg.click('#copy'); pg.wait_for_timeout(200)
+        clip=pg.evaluate('navigator.clipboard.readText()')
+        check('Heure de lever : 06:45' in clip and '1. 21:45 · Infusion du soir' in clip and 'je garde mon lever' in clip,f'{name} plan copié')
+        pg.click('[data-go=outils]'); pg.click('[data-t=inf]'); check(pg.locator('.c0-card').count()>=3 and 'calculs biliaires' in pg.inner_text('main').lower(),f'{name} infusions + précautions')
+        pg.click('#back'); pg.click('[data-t=rel]'); pg.click('#go'); pg.wait_for_timeout(200)
+        check('Contracte' in pg.inner_text('#ph') and pg.inner_text('#grp')=='Pieds',f'{name} relâchement lancé')
+        pg.click('[data-go=jour]'); check('jour 10 sur 21' in pg.inner_text('main').lower(),f'{name} jour 10 ouvert complet')
+        pg.click('#next'); check('s\'ouvre dans 1 jour' in pg.inner_text('main').lower(),f'{name} jour 11 futur')
+        pg.click('[data-go=journal]'); check(pg.locator('.jt tbody tr').count()==21 and pg.locator('.weeks div').count()==3,f'{name} journal complet')
+        # bilan final
+        pg.click('[data-go=plan]'); pg.click('#bilan'); pg.wait_for_selector('#q')
+        for i in range(8): pg.click(f'.qrow:nth-of-type({i+1}) .pill:nth-child(2) span')
+        pg.click('#q button[type=submit]'); pg.wait_for_selector('.cmp')
+        check(pg.locator('.cmp li.mieux').count()>=1 and 'tcc-i' in pg.inner_text('main').lower(),f'{name} bilan final comparé')
+        # hors connexion: SW n'existe pas sur http localhost? il est enregistré (localhost ok)
+        pg.click('[data-go=aide]'); check('recommencer' in pg.inner_text('main').lower() and 'version complète active' in pg.inner_text('main').lower(),f'{name} aide')
+        pg.click('#reset'); pg.click('#yes'); check(pg.is_visible('#go'),f'{name} remise à zéro')
+        sw=pg.evaluate("navigator.serviceWorker.getRegistration().then(r=>!!r)")
+        check(sw,f'{name} service worker')
+        check(not errs,f'{name} erreurs console {errs[:3]}')
+        ctx.close()
+    # hors connexion
+    ctx=b.new_context(viewport={'width':390,'height':844}); pg=ctx.new_page()
+    pg.goto(URL); pg.wait_for_selector('#go'); pg.wait_for_timeout(1500)
+    pg.reload(); pg.wait_for_timeout(800)
+    ctx.set_offline(True); pg.reload(); 
+    try: pg.wait_for_selector('#go',timeout=4000); check(True,'')
+    except Exception: check(False,'hors connexion')
+    ctx.close(); b.close()
+finally:
+  srv.terminate()
+print(f'{ok} réussis, {len(ko)} échecs')

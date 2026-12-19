@@ -11,6 +11,7 @@
 const DEFAULT_PRODUCTS = {
   elixir: '-l10xTtrV3yOJicgX5iErA==',
   replique: 'loOzC0vEYSRLvz5xpQLEcw==',
+  sommeil: 'i5OGH-FBpdCO-BhKKKLohw==',
 };
 
 const SITE = 'https://chest0.fr';

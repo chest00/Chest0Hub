@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reset Sommeil 21 jours — l'appli Chest0</title>
+<meta name="description" content="21 jours, une action simple par jour pour retrouver des nuits plus calmes : journal de sommeil, respiration 4-6 guidée, routine du soir et plan sommeil. Fonctionne sans internet.">
+<meta name="chest0-rubrique" content="bien-etre">
+<meta name="theme-color" content="#09090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Reset Sommeil">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://chest0.fr/apps/sommeil/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta property="og:title" content="Reset Sommeil 21 jours — l'appli Chest0">
+<meta property="og:description" content="Une action simple par jour pendant 21 jours, un journal de sommeil et une respiration guidée pour retrouver des nuits plus calmes.">
+<meta property="og:image" content="https://chest0.fr/assets/images/avatar/chest0-logo-1080.jpg">
+<meta property="og:url" content="https://chest0.fr/apps/sommeil/">
+<link rel="stylesheet" href="../socle/chest0-apps.css">
+<link rel="stylesheet" href="./sommeil.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Reset Sommeil 21 jours","url":"https://chest0.fr/apps/sommeil/","applicationCategory":"HealthApplication","operatingSystem":"Tous (navigateur)","inLanguage":"fr","offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","description":"Version gratuite : point de départ, 3 premiers jours, respiration guidée"},{"@type":"Offer","price":"7.99","priceCurrency":"EUR","description":"Version complète, paiement unique"}],"publisher":{"@type":"Organization","name":"Chest0","url":"https://chest0.fr/"}}</script>
+</head>
+<body>
+<header class="c0-top">
+  <a class="logo" href="/" aria-label="Retour à chest0.fr">Chest0</a>
+  <h1>Reset Sommeil</h1>
+  <span class="c0-badge" id="badge" hidden>Complet</span>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="c0-nav" aria-label="Navigation de l'appli">
+  <button data-go="jour" aria-current="page"><span aria-hidden="true">🌙</span>Programme</button>
+  <button data-go="journal"><span aria-hidden="true">📈</span>Journal</button>
+  <button data-go="outils"><span aria-hidden="true">🌬️</span>Outils</button>
+  <button data-go="plan"><span aria-hidden="true">📝</span>Mon plan</button>
+  <button data-go="aide"><span aria-hidden="true">?</span>Aide</button>
+</nav>
+<noscript><p style="padding:1rem">Cette appli a besoin de JavaScript pour fonctionner.</p></noscript>
+<script src="/assets/js/analytics.js" defer></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
