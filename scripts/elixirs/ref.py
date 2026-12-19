@@ -157,6 +157,9 @@ PLANTES = [
 ]
 
 EXCLUES = [
+ (r"ashwagandha", "ashwagandha (règle Chest0 du 19/12/2026 : thyroïde, grossesse, interactions)"),
+ (r"r[ée]glisse", "réglisse (règle Chest0 du 19/12/2026 : tension, potassium)"),
+ (r"pamplemousse", "pamplemousse (règle Chest0 du 19/12/2026 : interactions avec de nombreux médicaments)"),
  (r"hydraste|goldenseal", "hydraste (alcaloïdes, usage court réservé à un suivi)"),
  (r"alo[eè]s du cap|aloe ferox|latex d'alo", "aloès du Cap (laxatif stimulant)"),
  (r"consoude", "consoude (toxique pour le foie)"),

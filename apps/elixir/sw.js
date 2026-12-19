@@ -1,5 +1,5 @@
 // Mon élixir du jour — cache hors connexion. Changer VERSION à chaque mise en ligne.
-const VERSION = 'elixir-v6';
+const VERSION = 'elixir-v7';
 const ASSETS = ['./', './index.html', './app.js', './engine.mjs', './elixir.css', './elixirs.json',
   './manifest.webmanifest', './icon.svg', './icons/icon-192.png', './icons/icon-512.png',
   '../socle/chest0-apps.js', '../socle/chest0-apps.css'];
