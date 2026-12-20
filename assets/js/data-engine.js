@@ -803,7 +803,7 @@ const Chest0Data = {
 
 
                         link.textContent =
-                            "Découvrir";
+                            item.cta || "Voir le contenu et le prix";
 
 
                         content.appendChild(
