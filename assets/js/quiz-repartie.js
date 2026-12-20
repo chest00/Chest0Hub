@@ -156,7 +156,7 @@
       if (j && j.success) {
         st.textContent = "C'est envoyé ! Votre résultat arrive dans votre boîte mail (pensez à regarder dans les promotions ou les indésirables).";
         mailForm.querySelector("#rp-mail-email").disabled = true;
-        try { window.posthog && window.posthog.capture("quiz_resultat_email", { profil }); } catch (_) {}
+        try { window.posthog && window.posthog.capture("quiz_resultat_email"); } catch (_) {}
       } else { st.textContent = "L'envoi n'a pas fonctionné. Réessayez dans un instant."; btn.disabled = false; }
     } catch (err) { st.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; btn.disabled = false; }
   });

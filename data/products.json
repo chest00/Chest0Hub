@@ -20,6 +20,56 @@
     "enabled": true
   },
   {
+    "id": "pack-foyer-integral",
+    "name": "Pack Foyer organisé intégral · les 3 tableaux du foyer",
+    "platform": "Gumroad",
+    "description": "Répartition des tâches, Tableau de bord du foyer et Mes papiers réunis : toute l'organisation de la maison en 3 tableaux Excel et Google Sheets, sans macros. 19,90 € au lieu de 25,88 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/pack-foyer-integral",
+    "image": "assets/images/products/pack-foyer-integral-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
+    "id": "repartition-taches-foyer",
+    "name": "Répartition des tâches du foyer · tableau intelligent (Excel + Google Sheets)",
+    "platform": "Gumroad",
+    "description": "Qui fait quoi à la maison, et qui y pense ? 45 tâches déjà écrites : le tableau calcule le temps et la charge mentale de chacun, affiche l'équilibre en couleur et prépare une liste à imprimer par personne. Excel et Google Sheets, sans macros, 7,99 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/repartition-taches-foyer",
+    "image": "assets/images/products/repartition-taches-foyer-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
+    "id": "tableau-de-bord-foyer",
+    "name": "Tableau de bord du foyer · budget, cantine, activités et rendez-vous (Excel + Google Sheets)",
+    "platform": "Gumroad",
+    "description": "Tout le foyer sur une seule page qui se met à jour seule : revenus, dépenses, reste à vivre, budget par catégorie en couleur, 6 prochains rendez-vous, semaine des enfants et alertes d'inscription. Excel et Google Sheets, sans macros, 9,90 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/tableau-de-bord-foyer",
+    "image": "assets/images/products/tableau-de-bord-foyer-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
+    "id": "mes-papiers",
+    "name": "Mes papiers · classeur de rangement et d'alertes (Excel + Google Sheets)",
+    "platform": "Gumroad",
+    "description": "40 papiers courants déjà listés avec leur durée de conservation (service-public.gouv.fr), l'endroit où se trouve chaque original et une alerte avant chaque échéance : carte d'identité, passeport, assurances, contrôle technique. Excel et Google Sheets, sans macros, 7,99 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/mes-papiers",
+    "image": "assets/images/products/mes-papiers-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
+    "id": "pack-foyer-organise",
+    "name": "Pack Foyer organisé · Répartition des tâches + Tableau de bord",
+    "platform": "Gumroad",
+    "description": "Les deux tableaux pour organiser la maison : qui fait quoi (et qui y pense) et le tableau de bord budget, cantine et rendez-vous. 14,90 € au lieu de 17,89 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/pack-foyer-organise",
+    "image": "assets/images/products/pack-foyer-organise-cover.jpg",
+    "featured": true,
+    "enabled": true
+  },
+  {
     "id": "memoire-focus",
     "name": "40 Élixirs Mémoire & Focus · ebook de 40 recettes aux plantes (EPUB + PDF)",
     "platform": "Gumroad",
