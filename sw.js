@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.4.0` + "-repliques2-24dec";
+    `${CACHE_PREFIX}v1.4.1` + "-articles-methode-24dec";
 
 
 const APP_SHELL = [
