@@ -1042,7 +1042,7 @@ const Chest0Data = {
 
                     title.textContent =
                         item.title ||
-                        "Livre Chest0 JM.S.";
+                        "Livre Chest0 .jmS";
 
 
                     const description =

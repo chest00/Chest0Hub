@@ -1,6 +1,6 @@
 # Chest0 Hub
 
-Chest0 Hub est le portail numérique officiel de Chest0 JM.S.
+Chest0 Hub est le portail numérique officiel de Chest0 .jmS
 
 ## Objectif
 

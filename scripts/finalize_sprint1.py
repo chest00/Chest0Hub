@@ -102,14 +102,14 @@ write_json(
     "data/profile.json",
     {
         "brand": "Chest0",
-        "name": "Chest0 JM.S.",
+        "name": "Chest0 .jmS",
         "siteName": "Chest0 Hub",
-        "tagline": "L'univers de Chest0 JM.S.",
+        "tagline": "L'univers de Chest0 .jmS",
         "description": (
             "Livres, bien-être, contenus, réseaux sociaux "
             "et projets numériques réunis au même endroit."
         ),
-        "copyright": "Chest0 JM.S."
+        "copyright": "Chest0 .jmS"
     }
 )
 
@@ -236,7 +236,7 @@ write_text(
 
     <meta
         name="description"
-        content="Chest0 Hub — Livres, contenus, réseaux sociaux et projets de Chest0 JM.S."
+        content="Chest0 Hub — Livres, contenus, réseaux sociaux et projets de Chest0 .jmS"
     >
 
     <meta
@@ -244,7 +244,7 @@ write_text(
         content="#09090d"
     >
 
-    <title>Chest0 Hub — Chest0 JM.S.</title>
+    <title>Chest0 Hub — Chest0 .jmS</title>
 
     <link
         rel="icon"
@@ -341,7 +341,7 @@ write_text(
             ©
             <span id="current-year"></span>
             <span id="copyright-name">
-                Chest0 JM.S.
+                Chest0 .jmS
             </span>
         </p>
 
@@ -645,7 +645,7 @@ write_text(
 {
     "name": "Chest0 Hub",
     "short_name": "Chest0",
-    "description": "L'univers numérique de Chest0 JM.S.",
+    "description": "L'univers numérique de Chest0 .jmS",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
@@ -894,7 +894,7 @@ write_text(
     """
 # Chest0 Hub
 
-Chest0 Hub est le portail numérique de Chest0 JM.S.
+Chest0 Hub est le portail numérique de Chest0 .jmS
 
 ## Objectif
 

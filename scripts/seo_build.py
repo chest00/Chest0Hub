@@ -85,14 +85,14 @@ def books_html(data: dict) -> tuple[str, str]:
         cards.append(f'\n<article class="book-card{" has-cover" if cover else ""}">{img}<div class="book-content">'
                      f'<h2>{e(item.get("title"))}</h2><p>{e(item.get("description"))}</p>{a}</div></article>')
         book = {"@type": "Book", "name": item.get("title", "").capitalize() if item.get("title", "").isupper() else item.get("title", ""),
-                "author": {"@type": "Person", "name": data.get("author", "Chest0 JM.S.")},
+                "author": {"@type": "Person", "name": data.get("author", "Chest0 .jmS")},
                 "description": item.get("description", ""), "inLanguage": "fr-FR"}
         if item.get("amazonUrl"):
             book["url"] = item["amazonUrl"]
         if cover:
             book["image"] = BASE + cover
         ld_items.append({"@type": "ListItem", "position": i + 1, "item": book})
-    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Livres de Chest0 JM.S.", "itemListElement": ld_items}
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": "Livres de Chest0 .jmS", "itemListElement": ld_items}
     return "".join(cards) + "\n", '\n    <script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + "\n    </script>\n    "
 
 
