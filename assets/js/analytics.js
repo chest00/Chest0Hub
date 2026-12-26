@@ -11,6 +11,9 @@
     if (moi === "0") localStorage.removeItem("chest0_moi");
     if (localStorage.getItem("chest0_moi") === "1") return; // visites du propriétaire non comptées
   } catch (e) {}
+  // Robots et navigateurs pilotés (tests automatiques, aperçus de liens) : jamais comptés.
+  var ua = navigator.userAgent || "";
+  if (navigator.webdriver || /HeadlessChrome|Claude|bot|crawl|spider|slurp|Lighthouse|facebookexternalhit|Prerender/i.test(ua)) return;
   !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
   posthog.init("phc_oryhgAQhwpM4RrefCeGqm59TqXsnQxMEZGw4sD84zYXk", {
     api_host: "https://eu.i.posthog.com",
@@ -29,6 +32,17 @@
     /^\/pro\//.test(path) ? "pro" :
     (/^\/(outils|jeux|photo-cleaner)\//.test(path) || rubrique === "numerique") ? "outils" : "bien-etre";
   posthog.register({ univers: univers, rubrique: rubrique });
+  // Lecture réelle : un vrai lecteur reste sur la page ou la fait défiler. Sans ces deux signaux,
+  // une personne qui lit une seule page pendant 3 minutes était comptée comme un départ immédiat.
+  var vu15 = false, vuMoitie = false;
+  setTimeout(function () {
+    if (!vu15 && document.visibilityState === "visible") { vu15 = true; posthog.capture("lecture_15s", { page: path }); }
+  }, 15000);
+  window.addEventListener("scroll", function () {
+    if (vuMoitie) return;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && window.scrollY / h >= 0.5) { vuMoitie = true; posthog.capture("lecture_moitie", { page: path }); }
+  }, { passive: true });
   // Inscription confirmée : la page /guide/merci/ n'est atteinte qu'après la confirmation de l'e-mail (double confirmation Brevo).
   if (/^\/guide\/merci\/?/.test(path)) posthog.capture("newsletter_inscription_confirmee", { page: path });
   // Clics vers les boutiques (Gumroad, Amazon, Kobo, Spotify…) : un événement clair par clic.
