@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.4.7` + "-maillage-marque-26dec";
+    `${CACHE_PREFIX}v1.4.8` + "-captcha-26dec";
 
 
 const APP_SHELL = [
