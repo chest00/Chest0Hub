@@ -142,6 +142,16 @@
   });
   const RP_FORM = "https://6e7448cc.sibforms.com/serve/MUIFAHnFx44n6JTw3Wnzn_EOCoDf4YKhT1hAncfL9WDWsrXgR6JKQVyKIOjvnfIu7p9AkxGNdP_nkSCopPNXwzpkY2-Bxji2GDWnRPnc9_q4KXUNWfZcF8E5daY14QLCLkPQc_GD_p6yGFhzbO_-1OouXg03fiifmhAfuL3MJemQ2R6LLI-xJHvrKEFeI_tWcQRlxwJ_dN13jvNVSA==";
   const mailForm = document.getElementById("rp-mail-form");
+  // Case anti-robot Google reCAPTCHA (même clé que les autres formulaires du site).
+  let rpCaptcha = null;
+  (function renderCaptcha(tries) {
+    const box = document.getElementById("rp-captcha");
+    if (!box || rpCaptcha !== null) return;
+    if (window.grecaptcha && typeof window.grecaptcha.render === "function") {
+      try { rpCaptcha = window.grecaptcha.render(box, { sitekey: "6LcrmVEuAAAAANNoI8fgPmYdXA-VtJk3W5UIfUNS" }); } catch (_) {}
+    } else if (tries < 60) setTimeout(() => renderCaptcha(tries + 1), 500);
+  })(0);
+  const captchaReset = () => { try { if (rpCaptcha !== null) window.grecaptcha.reset(rpCaptcha); } catch (_) {} };
   if (mailForm) mailForm.addEventListener("submit", async e => {
     e.preventDefault();
     const st = document.getElementById("rp-mail-status");
@@ -149,8 +159,11 @@
     const profil = document.getElementById("results").dataset.profile || "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.textContent = "Cette adresse e-mail n'est pas valide. Vérifiez-la et réessayez."; return; }
     if (!profil) { st.textContent = "Répondez d'abord au quiz pour obtenir votre profil."; return; }
+    let jeton = "";
+    try { if (rpCaptcha !== null) jeton = window.grecaptcha.getResponse(rpCaptcha); } catch (_) {}
+    if (!jeton) { st.textContent = "Cochez d'abord la case « Je ne suis pas un robot »."; return; }
     const btn = mailForm.querySelector("button"); btn.disabled = true; st.textContent = "Envoi en cours…";
-    const fd = new FormData(mailForm); fd.set("PROFIL_REPARTIE", profil); fd.set("locale", "fr");
+    const fd = new FormData(mailForm); fd.set("PROFIL_REPARTIE", profil); fd.set("locale", "fr"); fd.set("g-recaptcha-response", jeton);
     try {
       const r = await fetch(RP_FORM + "?isAjax=1", { method: "POST", body: fd });
       const j = await r.json().catch(() => ({}));
@@ -158,7 +171,7 @@
         st.textContent = "C'est envoyé ! Votre résultat arrive dans votre boîte mail (pensez à regarder dans les promotions ou les indésirables).";
         mailForm.querySelector("#rp-mail-email").disabled = true;
         try { window.posthog && window.posthog.capture("quiz_resultat_email"); } catch (_) {}
-      } else { st.textContent = "L'envoi n'a pas fonctionné. Réessayez dans un instant."; btn.disabled = false; }
-    } catch (err) { st.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion et réessayez."; btn.disabled = false; }
+      } else { st.textContent = "L'envoi n'a pas fonctionné. Cochez à nouveau la case anti-robot, puis réessayez."; btn.disabled = false; captchaReset(); }
+    } catch (err) { st.textContent = "L'envoi n'a pas fonctionné. Vérifiez votre connexion, cochez à nouveau la case anti-robot et réessayez."; btn.disabled = false; captchaReset(); }
   });
 })();

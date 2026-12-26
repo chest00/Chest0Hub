@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.4.9` + "-confidentialite-recaptcha";
+    `${CACHE_PREFIX}v1.5.0` + "-quiz-recaptcha-compteur";
 
 
 const APP_SHELL = [

@@ -43,8 +43,13 @@
     var h = document.documentElement.scrollHeight - window.innerHeight;
     if (h > 0 && window.scrollY / h >= 0.5) { vuMoitie = true; posthog.capture("lecture_moitie", { page: path }); }
   }, { passive: true });
-  // Inscription confirmée : la page /guide/merci/ n'est atteinte qu'après la confirmation de l'e-mail (double confirmation Brevo).
-  if (/^\/guide\/merci\/?/.test(path)) posthog.capture("newsletter_inscription_confirmee", { page: path });
+  // Page merci vue : ce n'est PAS un compteur d'inscrits (la page peut être rechargée ou revisitée).
+  // Les vrais inscrits se comptent dans Brevo. « premiere_visite » = première vue de la page dans ce navigateur.
+  if (/^\/guide\/merci\/?/.test(path)) {
+    var dejaVue = false;
+    try { dejaVue = localStorage.getItem("c0_merci_vue") === "1"; localStorage.setItem("c0_merci_vue", "1"); } catch (e) {}
+    posthog.capture("page_merci_vue", { page: path, premiere_visite: !dejaVue });
+  }
   // Clics vers les boutiques (Gumroad, Amazon, Kobo, Spotify…) : un événement clair par clic.
   document.addEventListener("click", function (ev) {
     var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
@@ -76,6 +81,6 @@
   document.addEventListener("submit", function (ev) {
     var f = ev.target;
     if (!f || f.id !== "sib-form") return;
-    posthog.capture("newsletter_formulaire_envoye", { page: location.pathname }); // tentative : la confirmation est mesurée sur /guide/merci/
+    posthog.capture("newsletter_formulaire_envoye", { page: location.pathname }); // tentative : les inscriptions confirmées se comptent dans Brevo
   }, true);
 })();
