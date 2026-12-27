@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.5.1` + "-photo-cleaner-similaires";
+    `${CACHE_PREFIX}v1.5.2` + "-blog-repartition-taches";
 
 
 const APP_SHELL = [
