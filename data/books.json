@@ -26,6 +26,29 @@
       "amazonLabel": "Ebook et broché sur Amazon"
     },
     {
+      "id": "elixirs-pulsation-athletique",
+      "title": "LES ÉLIXIRS PULSATION ATHLÉTIQUE",
+      "description": "Nouveau. 40 élixirs naturels pour le sportif : avant l'effort, pendant, après et les jours de repos, pour accompagner l'énergie, l'endurance, l'hydratation et la récupération, avec les précautions de chaque recette. Ebook EPUB + PDF à 6,99 € ; broché 13,99 € sur Amazon.",
+      "cover": "assets/images/books/pulsation-athletique.jpg",
+      "enabled": true,
+      "extraLinks": [
+        {
+          "url": "https://fitfrenzy00.gumroad.com/l/elixirs-pulsation-athletique",
+          "label": "Ebook — Gumroad (EPUB + PDF)"
+        },
+        {
+          "url": "https://payhip.com/b/09uy8",
+          "label": "Ebook — Payhip (EPUB + PDF)"
+        },
+        {
+          "url": "https://www.kobo.com/fr/fr/ebook/les-elixirs-pulsation-athletique",
+          "label": "Ebook — Kobo"
+        }
+      ],
+      "amazonUrl": "https://www.amazon.fr/dp/B0HV52FJR5",
+      "amazonLabel": "Ebook et broché sur Amazon"
+    },
+    {
       "id": "40-elixirs-memoire-focus",
       "title": "40 ÉLIXIRS MÉMOIRE & FOCUS",
       "description": "Nouveau. 40 recettes d'élixirs aux plantes (romarin, ginkgo, bacopa, crinière de lion, matcha, rhodiola…) pour accompagner la concentration, la mémoire de travail et la clarté mentale, avec une routine du réveil au coucher. Ebook EPUB + PDF à 6,99 € ; broché 12,99 € sur Amazon.",

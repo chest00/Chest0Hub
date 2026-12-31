@@ -77,6 +77,17 @@
     "cta": "Voir le pack 2 tableaux"
   },
   {
+    "id": "pulsation-athletique",
+    "name": "Les Élixirs Pulsation Athlétique · ebook de 40 recettes pour le sportif (EPUB + PDF)",
+    "platform": "Gumroad",
+    "description": "40 élixirs naturels pour accompagner l'énergie, l'endurance, l'hydratation et la récupération : avant, pendant et après l'effort, et les jours de repos. Recettes détaillées avec précautions. EPUB + PDF, 6,99 €.",
+    "url": "https://fitfrenzy00.gumroad.com/l/elixirs-pulsation-athletique",
+    "image": "assets/images/products/pulsation-athletique-cover.jpg",
+    "featured": true,
+    "enabled": true,
+    "cta": "Voir les 40 élixirs"
+  },
+  {
     "id": "memoire-focus",
     "name": "40 Élixirs Mémoire & Focus · ebook de 40 recettes aux plantes (EPUB + PDF)",
     "platform": "Gumroad",
