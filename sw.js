@@ -6,7 +6,7 @@ const CACHE_PREFIX =
 
 
 const CACHE_VERSION =
-    `${CACHE_PREFIX}v1.5.5-repliques-podcast`;
+    `${CACHE_PREFIX}v1.5.6-packs-3d`;
 
 
 const APP_SHELL = [
